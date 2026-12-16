@@ -43,7 +43,7 @@ function render(){
   list.replaceChildren();
   entries.replaceChildren();
   const q=$('input').value.trim().toLowerCase();
-  const matches=p=>[p.title,p.summary,...p.tags].join(' ').toLowerCase().includes(q);
+  const matches=p=>[p.title,p.summary,p.award,...p.tags].join(' ').toLowerCase().includes(q);
   const filtered=notes.filter(n=>matches(n.p)||[n.title,n.text,n.date].join(' ').toLowerCase().includes(q));
   const records=projects.map((p,index)=>({p,index,latest:notes.find(n=>n.index===index)?.date||''}));
   records.sort((a,b)=>b.latest.localeCompare(a.latest));
@@ -51,17 +51,24 @@ function render(){
     const hasNotes=filtered.some(n=>n.index===index);
     if(!matches(p)&&!hasNotes)continue;
     const {row,body}=entry(latest.slice(0,4),p.title);
+    if(p.award)body.append(node('p','award',p.award));
     body.append(node('p','',p.summary));
     const meta=node('div','meta');
     if(p.tags.length) meta.append(node('span','',p.tags.join(' · ')));
     if(p.status)meta.append(node('span','',p.status));
+    if(p.article==='sky-lte.html'){
+      row.id='sky-lte';
+      const a=node('a','source','Read article');
+      a.href=p.article;
+      meta.append(a);
+    }
     const url=p.url==='self'?account+'/'+profile.github.toLowerCase()+'.github.io':p.url;
     if(/^https:\/\//i.test(url)){
-      const link=node('a','source',p.url==='self'?'Source code':'Project page');
+      const link=node('a','source',p.url==='self'?'Source code':(p.linkLabel||'Project page'));
       link.href=url;
       meta.append(link);
     }
-    if(hasNotes){
+    if(hasNotes&&!p.article){
       const link=node('a','source','Related notes');
       link.href='#note-'+index;
       meta.append(link);
@@ -79,6 +86,11 @@ function render(){
     }
     if(projects.length>1)body.prepend(node('small','',n.p.title));
     body.append(node('p','',n.text));
+    if(n.p.article==='sky-lte.html'){
+      const a=node('a','source','Read article');
+      a.href=n.p.article;
+      body.append(a);
+    }
     entries.append(row);
   }
   for(const el of [list,entries]){

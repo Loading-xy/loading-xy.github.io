@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky-LTE field results | Yinhao Xu</title>
+<meta name="description" content="Four field trials of an LTE positioning prototype for mountain search and rescue, presented at the 2025 Hong Kong student innovation competition.">
+<style>
+:root{color-scheme:light;--paper:#fbfaf7;--ink:#24221f;--accent:#842e22;--line:#c9c4bc;--gray:#635e56;--serif:Georgia,"Times New Roman",serif}
+:root.dark{color-scheme:dark;--paper:#191a1c;--ink:#edeae3;--accent:#e8a496;--line:#514d49;--gray:#c1bdb6}
+*{box-sizing:border-box}
+body{max-width:800px;padding:0 26px;margin:auto;background:var(--paper);color:var(--ink);font:17px/1.72 "Segoe UI",Arial,sans-serif}
+a{color:var(--accent);text-underline-offset:.22em}
+nav,footer{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding:19px 0;font-size:15px;align-items:center}
+nav{border-top:3px solid var(--accent)}nav a,footer a{text-decoration:none}a:hover{text-decoration:underline}
+nav span{font:21px var(--serif)}
+h1,h2{font:normal 29px/1.2 var(--serif);margin:1.35em 0 .45em}
+h1{font-size:clamp(34px,6vw,49px);margin:.36em 0 .46em;letter-spacing:-.024em;text-wrap:balance}
+p{margin:.65em 0 1em}
+header{padding:45px 0 21px;border-bottom:1px solid var(--line)}
+header p{font:19px/1.5 var(--serif);margin:0;color:var(--gray)}
+header .by{font:15px/1.5 "Segoe UI",Arial,sans-serif;color:var(--accent)}
+header strong{color:var(--accent)}
+.lede{font:22px/1.55 var(--serif);margin-top:28px}
+figure{margin:1.4em 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child{text-align:left;padding-left:0}td:last-child{color:var(--accent);font-weight:600}
+thead th{font-weight:600;vertical-align:bottom;border-top:1px solid var(--line);font-size:14px}
+figcaption,.credits{color:var(--gray);font-size:14px;line-height:1.6;margin-top:12px}
+.credits{border-top:1px solid var(--line);padding-top:20px;margin-top:38px}
+footer{border-top:1px solid var(--line);border-bottom:0;margin:28px 0;color:var(--gray)}
+@media(max-width:550px){body{font-size:16px;padding:0 5.8%}header{padding:32px 0 19px}.lede{font-size:20px}header p{font-size:17px}h2{font-size:25px}th,td{padding:9px 3px}thead th{font-size:12px}table{font-size:14px}}
+</style>
+<script>
+let dark=matchMedia('(prefers-color-scheme:dark)').matches;
+try{dark=(localStorage.getItem('theme')||(dark?'dark':'light'))==='dark'}catch{}
+document.documentElement.classList.toggle('dark',dark);
+</script>
+</head>
+<body id="top">
+<nav><a href="./#projects">← Projects</a><span>Yinhao Xu</span></nav>
+<main><article>
+<header>
+<p class="by">2025 &nbsp;·&nbsp; The Hong Kong Polytechnic University</p>
+<h1>Search and Rescue System Based on Sky-LTE</h1>
+<p><strong>Third Prize</strong> · 11th Hong Kong University Students Innovation and Entrepreneurship Competition</p>
+</header>
+<p class="lede">How close could we get to a missing hiker’s location using a phone signal? In four prototype trials, the final position estimates fell roughly 5 to 9 metres from a known target.</p>
+<h2>Finding a phone beyond mobile coverage</h2>
+<p>On a mountain trail, a hiker can lose mobile coverage just when rescuers need a location. Our team at PolyU proposed carrying a compact LTE base station on a small unmanned aircraft. The idea was to give a search team an estimated location to check on the ground.</p>
+<p>We first needed to know how well the positioning method worked. A single distance measurement leaves many possible locations. As the receiver moves, each new observation helps narrow the possibilities. The prototype used signal timing to estimate distances and a least-squares calculation to find the position that best fit those measurements.</p>
+<h2>Four field trials</h2>
+<p>The project team tested the prototype at Ngong Ping Campsite in Ma On Shan, Hong Kong. Each run used a different path and a target at a known location. We compared the estimated position with that reference point. The table shows how far apart they were at the beginning and end of each recorded error trace.</p>
+<figure>
+<table aria-label="Approximate position errors by trial" aria-describedby="caption">
+<thead><tr><th scope="col">Trial</th><th scope="col">Time shown (s)</th><th scope="col">First error (m)</th><th scope="col">Final error (m)</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>30–115</td><td>19</td><td>5</td></tr>
+<tr><th scope="row">2</th><td>10–32</td><td>53</td><td>9</td></tr>
+<tr><th scope="row">3</th><td>5–146</td><td>33</td><td>6</td></tr>
+<tr><th scope="row">4</th><td>60–232</td><td>20</td><td>6</td></tr>
+</tbody></table>
+<figcaption id="caption">Approximate readings from the four positioning-error plots in the team report, §4.3. Times refer to the first and last plotted samples. Each run covers a different interval.</figcaption>
+</figure>
+<h2>What the endpoints miss</h2>
+<p>All four trials ended with a smaller error than they started with. The path to that result varied. In Trial 1 the error rose from about 19 m to 28 m before dropping to about 5 m. In Trial 3 it fell to roughly 2 m around the 40-second mark, then rose again. Reporting only the best reading would give a misleading impression of how stable the estimate was.</p>
+<p>These trials support further testing of the positioning method. The 5–9 m range describes four final readings. It does not establish average accuracy across terrain or the time needed to find a person. A useful next test would repeat the same route under different conditions and measure how long the estimate stays within a chosen search radius.</p>
+<h2>Competition result</h2>
+<p>Our four-person team received Third Prize in a field of 44 teams. PolyU published the <a href="https://www.polyu.edu.hk/aae/news-and-events/news/2025/20250531_the-11th-innovation-and-entrepreneurship-competition/?sc_lang=en">award announcement</a> on 31 May 2025.</p>
+<div class="credits">
+<p><strong>Team</strong> &nbsp; Sijia Li, Yinhao Xu, Xiao Li and Sumfu Samuel Siu<br>
+<strong>Supervisors</strong> &nbsp; Prof. Kam Hung Ng and Prof. Bing Xu<br>
+Department of Aeronautical and Aviation Engineering, PolyU</p>
+<p><strong>Project materials</strong> &nbsp; <cite>Rescue System Based on SkyLTE</cite>, §§4.1–4.4, and the project update of 24 January 2025, slides 17–24. This article summarizes the competition work and its experimental limits.</p>
+</div>
+</article></main>
+<footer><a href="./">Yinhao Xu</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
