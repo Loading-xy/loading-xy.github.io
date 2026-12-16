@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 350" fill="none" stroke="#20294d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <g id="pine">
+ <path fill="#f5b563" d="M-4-29h8V0q-4 3-8 0z"/>
+ <path fill="#46be96" d="M0-91l-16 36 7-2-15 31 10-3-15 15Q0 1 29-14L15-29l9 3L9-57l7 2Z"/>
+ <path stroke="none" fill="#199283" d="M0-87l14 30-8-3 15 31-11-3 16 18Q15-9 0-9Z"/>
+ <path d="M0-13v-40m0 31-10-7m10-7 6-5" stroke-width="2"/>
+ </g>
+ <path id="star" fill="#ffcd55" d="m0-11 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+ <g id="cloud">
+ <path fill="#fff" d="M0 0q0-12 14-12 4-19 24-13 16-37 47-22 15 6 18 24 17-6 24 11 15-1 15 12Z"/>
+ <path d="M14 9h38m7 0h8" stroke-width="2"/>
+ </g>
+ <path id="grass" d="m-5-3 2 3m3-5 1 4m5-3-2 3" stroke="#346861" stroke-width="2"/>
+</defs>
+<ellipse cx="265" cy="318" rx="133" ry="9" fill="#7a87df" opacity=".16" stroke="none"/>
+<use href="#cloud" transform="translate(36 120) scale(.71)"/>
+<use href="#cloud" transform="translate(386 148) scale(.76)"/>
+<use href="#star" transform="translate(171 55)"/>
+<use href="#star" transform="translate(446 78) scale(.74)"/>
+<use href="#star" transform="translate(82 212) scale(.7)"/>
+<use href="#star" transform="translate(433 245)"/>
+<path d="M200 91q7-3 12 4 0-8 9-10M108 55q7 0 9 6 2-6 9-6M383 93q6-2 9 3 2-5 8-7"/>
+<g fill="#6176dd"><circle cx="154" cy="82" r="2"/><circle cx="462" cy="204" r="2"/><circle cx="409" cy="47" r="2"/><circle cx="53" cy="166" r="2"/></g>
+<!-- Island -->
+<path fill="#8d95da" d="M95 201 263 148 426 202 415 234 392 246 373 274 348 277 333 290 318 287 277 309 255 309 226 294 204 293 191 278 160 274 151 260 126 253 122 238 105 230Z"/>
+<path fill="#636bc3" d="M263 249 425 202 415 234 392 246 373 274 348 277 333 290 318 287 277 309 255 309Z"/>
+<path fill="#b5c1f9" d="m121 222 29 10 10 42-9-14-25-7ZM187 250l28 10 11 34-22-1-13-15Z"/>
+<path fill="#414d9c" d="m329 242 22-7-3 42-15 13-15-3ZM384 225l17-6-9 27-19 28Z"/>
+<path d="m166 244 4 13m65 13 4 12m55-14-4 22m70-43-2 10"/>
+<path fill="#36a889" d="M94 193q-7 9 5 18l81 35 6 10 9-3 51 22q15 7 32-1l140-61q14-7 9-21Z"/>
+<path fill="#8ae2af" d="m102 185 138-56q22-8 40 0l139 56q21 8-1 18l-142 61q-14 6-30 0l-144-62q-21-8 0-17Z"/>
+<path fill="#c2f3bb" stroke="none" d="m106 190 142-58q11-4 29 1l122 50-103 58-48 15Z"/>
+<path fill="#f7dda0" d="M238 210q-49 10 5 25 37 10 2 28l13 4 15-2q39-26-18-39-24-6 8-11" stroke-width="2"/>
+<path d="m247 244 8 2m11 8 7-2m-43-27 6 3" stroke="#b57a56" stroke-width="2"/>
+<g fill="#319d81" stroke="none"><ellipse cx="171" cy="189" rx="48" ry="12"/><ellipse cx="317" cy="191" rx="71" ry="17"/><ellipse cx="212" cy="216" rx="26" ry="7"/></g>
+<use href="#pine" transform="translate(181 179) scale(1.06)"/>
+<use href="#pine" transform="translate(141 191) scale(.72)"/>
+<use href="#pine" transform="translate(369 184) scale(.92)"/>
+<use href="#grass" x="120" y="195"/><use href="#grass" x="313" y="225"/><use href="#grass" x="195" y="232"/><use href="#grass" x="400" y="194"/>
+<!-- Observatory -->
+<path fill="#929de4" d="M206 185v13q62 38 131 0v-13Z"/>
+<path fill="#fff8e7" d="M211 129v59q55 33 121 0v-59Z"/>
+<path fill="#c9d4ff" stroke="none" d="M274 144q0 30-12 57 36 1 68-14v-56Z"/>
+<path fill="#404a89" d="M231 196v-27q1-13 14-10 11 2 11 16v27Z"/>
+<path fill="#ffb548" d="M231 196v-23l17 3v25Z"/><circle cx="243" cy="187" r="1"/>
+<path fill="#5ba6cb" d="m279 166 12-2v17l-12 2Zm25-5 12-4v17l-12 4Z"/>
+<path fill="#eff5ff" d="m228 195 32 7-6 5-31-7Z"/><path fill="#c0caec" d="m223 200 31 7-1 6-32-7Z"/>
+<path fill="#eff5ff" d="m221 206 32 7-8 6-34-8Z"/><path fill="#a7b7ea" d="m211 211 34 8 8-6 1-6 6-5v7l-5 5v4l-10 7-34-8Z"/>
+<path fill="#5265dd" d="M204 123v12c22 24 107 24 135 0v-12Z"/>
+<path fill="#94acff" d="M204 123C207 32 333 32 339 123c-22 24-110 24-135 0Z"/>
+<path fill="#5c78ef" stroke="none" d="M276 60q54 5 61 62-13 12-56 17 30-50-5-79Z"/>
+<path d="M243 135q1-62 33-77M220 103q6-20 23-28" stroke="#eef6ff" stroke-width="5"/>
+<path fill="#242f60" d="M277 139q2-70 11-79 28 6 29 72-16 6-40 7Z"/>
+<!-- Telescope -->
+<path fill="#fff8e7" d="m287 98 48-48 25 32-58 35q-14-2-15-19Z"/>
+<path fill="#a2b5f1" d="m293 110 54-41 12 13-57 35Z"/>
+<path fill="#ffb43d" d="m305 80 9-9q15 1 23 25l-11 7q-6-19-21-23Z"/>
+<path fill="#ffd365" d="m323 60 19-19 32 32-23 16q-7-21-28-29Z"/>
+<ellipse transform="rotate(-39 358 57)" cx="358" cy="57" rx="16" ry="26" fill="#fff4c4"/>
+<ellipse transform="rotate(-39 358 57)" cx="358" cy="57" rx="11" ry="20" fill="#34417b"/>
+<path d="m353 46 8 7" stroke="white" stroke-width="4"/>
+<use href="#pine" transform="translate(337 214) scale(.69)"/>
+<g fill="#ffe16b" stroke-width="1.7"><circle cx="167" cy="211" r="3"/><circle cx="176" cy="207" r="3"/><circle cx="295" cy="235" r="3"/><circle cx="387" cy="200" r="3"/></g>
+<path d="M106 257l13 5-3 13-10-5ZM389 282l16-6-3 12-10 4Z" fill="#99a7ef"/>
+</svg>

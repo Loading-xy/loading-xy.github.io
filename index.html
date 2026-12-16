@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="个人项目手记，记录项目、想法和开发过程。">
+<title>我的项目手记</title>
+<link rel="icon" href="island.svg">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#fafaf7;--panel:#fff;--ink:#19233c;--muted:#5e6779;--line:#dedfdc;--blue:#485de1;--tag:#f2f4f8;--green:#167454;--mint:#e5f7ef;--sky:#e6edff}
+:root.dark{color-scheme:dark;--paper:#141927;--panel:#1d2435;--ink:#f0f2fc;--muted:#b1b9cc;--line:#354059;--blue:#a1afff;--tag:#293248;--green:#85e4bd;--mint:#183e38;--sky:#343f6a}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+body,button,a{transition:background .2s,color .2s}
+button,input{font:inherit;color:inherit;background:none;border:0;padding:0}
+button,a{cursor:pointer;text-decoration:none;color:inherit}
+button:hover,a:hover{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.wrap{width:min(1056px,88%);margin:auto}
+header,nav,.brand,.hero,.line,.tools,.tabs,.card,.tags,footer,.entry{display:flex;align-items:center}
+header,footer,.hero,.tools,.line{justify-content:space-between}
+header{height:87px;border-bottom:1px solid var(--line)}
+.brand{gap:12px;font-size:21px;font-weight:760;letter-spacing:-.6px;min-width:0}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand svg{width:37px;height:37px}
+nav{gap:24px;margin-left:16px;font-weight:600;font-size:15px}
+nav a,.action,footer a,.source{display:inline-flex;align-items:center;gap:8px}
+nav a svg{width:16px}
+#theme,.close{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;border:1px solid var(--line);background:var(--panel)}
+.hero{padding:42px 0 46px;gap:4%}
+.copy{flex:1}
+.hero img{width:47%;max-width:485px}
+.eyebrow,time,small{font-family:Consolas,"Courier New",monospace}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:2px;font-weight:bold;color:var(--blue)}
+.eyebrow:before{content:"";width:28px;height:2px;background:currentColor}
+h1{font-size:clamp(40px,5.2vw,68px);letter-spacing:-.04em;line-height:1.28;margin:16px 0}
+h1 span{color:var(--blue)}
+p{color:var(--muted);margin:0;overflow-wrap:anywhere}
+.copy p{max-width:400px;font-size:17px;line-height:1.9}
+.action{background:#475bdd;color:white;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;gap:16px;margin-top:26px}
+.action:hover{background:#3148c9;color:white}
+.tools{border-bottom:1px solid var(--line);gap:20px}
+.tabs{gap:30px}
+.tabs button{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:680;color:var(--muted);padding:14px 0 18px;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button.active{color:var(--ink);border-color:var(--blue)}
+.tabs b{font-size:12px;padding:0 7px;background:var(--tag);border-radius:6px}
+.active b{background:var(--sky);color:var(--blue)}
+label{display:flex;align-items:center;gap:9px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:8px 13px;border-radius:10px;font-size:14px;margin-bottom:9px}
+label svg{width:17px}
+input{min-width:0;width:165px;color:var(--ink);outline:0!important}
+label:focus-within{border-color:var(--blue)}
+#items{padding:24px 0 0;min-height:196px}
+.card,.entry{background:var(--panel);width:100%;border:1px solid var(--line);border-radius:18px;padding:20px;gap:28px;text-align:left;margin-bottom:18px}
+.card:hover,.entry:hover{border-color:var(--blue)}
+.cover{display:grid;place-items:center;background-color:var(--sky);background-image:linear-gradient(#ffffff55 1px,transparent 1px),linear-gradient(90deg,#ffffff55 1px,transparent 1px);background-size:18px 18px;width:205px;height:136px;border-radius:11px;flex:none;overflow:hidden}
+.cover svg{width:85%;height:auto;stroke:#20294d;transform:rotate(-6deg);transition:transform .25s}
+.card:hover .cover svg{transform:rotate(-2deg) scale(1.05)}
+.info{flex:1;min-width:0;overflow-wrap:anywhere}
+h2,h3{margin:0;line-height:1.45;overflow-wrap:anywhere}
+h2{font-size:21px}
+h3{font-size:17px}
+.heading{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.status{color:var(--green);background:var(--mint);border-radius:20px;font-size:12px;padding:3px 10px;font-weight:600}
+.status:before{content:"";display:inline-block;border-radius:100%;width:6px;height:6px;background:currentColor;margin:0 6px 1px 0}
+.info p{margin:8px 0 15px;font-size:15px}
+.tags{gap:7px;flex-wrap:wrap}
+.tags span{background:var(--tag);color:var(--muted);font-size:12px;font-weight:570;border-radius:6px;padding:3px 9px}
+time,small,footer{font-size:14px;color:var(--muted)}
+.end{display:flex;flex-direction:column;align-items:flex-end;gap:56px;margin:0 8px}
+.end svg{width:24px;height:24px}
+footer{margin-top:46px;padding:24px 0;border-top:1px solid var(--line)}
+footer svg{width:16px}
+.entry time{color:var(--blue);white-space:nowrap}
+.entry small{font:14px system-ui}
+dialog{background:var(--panel);color:var(--ink);padding:32px;border:1px solid var(--line);border-radius:20px;width:min(90vw,620px);max-height:85dvh}
+dialog::backdrop{background:#101b3d66;backdrop-filter:blur(4px)}
+dialog h2{font-size:26px;margin:18px 0 10px}
+dialog h3{margin:5px 0}
+dialog .tags{margin:16px 0}
+.note{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
+.note p{white-space:pre-line;font-size:15px}
+.source{color:var(--blue);font-weight:600;margin-top:22px}
+.empty{padding:42px 0;text-align:center}
+@media(max-width:840px){
+ .hero{padding:54px 0}.hero img{width:43%}.cover{width:150px;height:126px}.card{gap:18px}.end time{display:none}.end{margin:0}.copy p{font-size:16px}
+}
+@media(max-width:670px){
+ header{height:70px}.brand{font-size:18px;gap:8px}.brand svg{width:32px}nav{gap:12px;font-size:14px}
+ .hero{flex-direction:column-reverse;gap:12px;align-items:flex-start;padding:14px 0 34px}.hero img{width:80%;max-width:300px;align-self:center}
+ h1{font-size:clamp(36px,10.5vw,48px);margin:9px 0}.copy p{font-size:15px}.action{display:none}.eyebrow{font-size:11px}
+ .tools{flex-direction:column-reverse;align-items:stretch;gap:0}.tabs{justify-content:space-between;gap:10px}.tabs button{font-size:17px;padding:12px 0;gap:6px}
+ input{flex:1;width:0}.card,.entry{position:relative;flex-direction:column;align-items:stretch;gap:16px;padding:16px}.cover{width:100%;height:146px}.cover svg{width:185px}
+ .end{display:none}.entry>svg{position:absolute;right:16px}.heading{gap:8px}h2{font-size:19px}.info p{font-size:14px}dialog{padding:20px}footer{margin-top:32px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+<header>
+<a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#485de1" stroke="none"/><path d="m10 15 10-5 10 5-10 5zM10 21l10 5 10-5M10 27l10 5 10-5" stroke="white" stroke-width="2.3"/></svg><span id="owner">Project Log</span></a>
+<nav><a id="github" href="https://github.com/" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button id="theme" aria-label="切换深色模式"></button></nav>
+</header>
+<main>
+<section class="hero">
+<div class="copy">
+<div class="eyebrow">PROJECT JOURNAL</div>
+<h1>我的项目手记<span>.</span></h1>
+<p id="intro"></p>
+<a class="action" href="#archive">浏览项目 <svg viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+</div>
+<img src="island.svg" width="520" height="350" style="height:auto" alt="漂浮在云间的小岛，山顶有一座蓝色天文台">
+</section>
+<section id="archive" aria-label="项目与日志">
+<div class="tools">
+<div class="tabs">
+<button id="projectTab" class="active" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h6l3 3h7q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 10h20"/></svg>项目<b></b></button>
+<button id="logTab" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 3h14q2 0 2 2v16H5q-2 0-2-2V5q0-2 2-2ZM3 17h17M8 8h7m-7 4h5"/></svg>更新日志<b></b></button>
+</div>
+<label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" aria-label="搜索项目或日志" placeholder="搜索项目或标签"></label>
+</div>
+<div id="items" aria-live="polite"></div>
+</section>
+</main>
+<footer><span id="copyright"></span><a href="#top">回到顶部 <svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer>
+</div>
+<dialog aria-labelledby="detailTitle"><div class="line"><div class="eyebrow" id="kind"></div><button class="close" aria-label="关闭">✕</button></div><div id="detail"></div></dialog>
+<script src="projects.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
