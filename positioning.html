@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooperative positioning for three UAVs | Yinhao Xu</title>
+<meta name="description" content="A MATLAB comparison of three ways to estimate the relative position of two aircraft using GNSS and inter-aircraft ranging.">
+<style>
+:root{color-scheme:light;--paper:#fbfaf7;--ink:#24221f;--accent:#842e22;--line:#c9c4bc;--gray:#635e56;--serif:Georgia,"Times New Roman",serif}
+:root.dark{color-scheme:dark;--paper:#191a1c;--ink:#edeae3;--accent:#e8a496;--line:#514d49;--gray:#c1bdb6}
+*{box-sizing:border-box}
+body{max-width:800px;padding:0 26px;margin:auto;background:var(--paper);color:var(--ink);font:17px/1.72 "Segoe UI",Arial,sans-serif}
+a{color:var(--accent);text-underline-offset:.22em}
+nav,footer{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding:19px 0;font-size:15px;align-items:center}
+nav{border-top:3px solid var(--accent)}nav a,footer a{text-decoration:none}a:hover{text-decoration:underline}
+nav span{font:21px var(--serif)}
+h1,h2{font:normal 29px/1.2 var(--serif);margin:1.35em 0 .45em}
+h1{font-size:clamp(34px,6vw,49px);margin:.36em 0 .46em;letter-spacing:-.024em;text-wrap:balance}
+p{margin:.65em 0 1em}
+header{padding:45px 0 21px;border-bottom:1px solid var(--line)}
+header p{font:19px/1.5 var(--serif);margin:0;color:var(--gray)}
+header .by{font:15px/1.5 "Segoe UI",Arial,sans-serif;color:var(--accent)}
+header strong{color:var(--accent)}
+.lede{font:22px/1.55 var(--serif);margin-top:28px}
+figure{margin:1.4em 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child{text-align:left;padding-left:0}td:last-child{color:var(--accent);font-weight:600}
+thead th{font-weight:600;vertical-align:bottom;border-top:1px solid var(--line);font-size:14px}
+figcaption,.credits{color:var(--gray);font-size:14px;line-height:1.6;margin-top:12px}
+.credits{border-top:1px solid var(--line);padding-top:20px;margin-top:38px}
+footer{border-top:1px solid var(--line);border-bottom:0;margin:28px 0;color:var(--gray)}
+@media(max-width:550px){body{font-size:16px;padding:0 5.8%}header{padding:32px 0 19px}.lede{font-size:20px}header p{font-size:17px}h2{font-size:25px}th,td{padding:9px 3px}thead th{font-size:12px}table{font-size:14px}}
+
+:root{--cool:#246a72;--tint:#eee8de}
+:root.dark{--cool:#83c9c9;--tint:#303235}
+body{overflow-wrap:break-word}
+figure svg{width:100%;display:block;color:var(--ink);font-family:Georgia,serif}
+section{scroll-margin-top:20px}
+figcaption{margin:12px 0}
+header p.by{margin-bottom:14px}
+.plot{border-block:1px solid var(--line);padding:20px 0}
+.control{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.control label{font-size:15px}.control input{min-width:110px;flex:1;accent-color:var(--accent)}
+output,.value{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600}
+.result{margin:10px 0 0;font-size:16px}
+dl{margin:1.4em 0}dt{font-family:var(--serif);font-size:20px}dd{margin:3px 0 16px}
+nav span{white-space:nowrap}
+td,th{overflow-wrap:normal}
+@media(max-width:500px){.control{gap:6px 12px}.control input{width:100%;flex-basis:100%}thead th{font-size:12px}td,th{font-size:13px}.result{font-size:15px}nav{font-size:14px}}
+</style>
+<script>
+let dark=matchMedia('(prefers-color-scheme:dark)').matches;
+try{dark=(localStorage.getItem('theme')||(dark?'dark':'light'))==='dark'}catch{}
+document.documentElement.classList.toggle('dark',dark);
+</script>
+</head>
+<body id="top"><nav><a href="./#coursework">← Coursework</a><span>Yinhao Xu</span></nav>
+<main><article><header><p class="by">AAE4203 &nbsp; · &nbsp; Guidance and Navigation &nbsp; · &nbsp; 2026</p>
+<h1>Cooperative positioning for three UAVs</h1><p>Group study · My role was to present the numerical simulation and interpret the results.</p></header>
+
+<p class="lede">In one simulated observation, almost all the positioning error was vertical. Adding a range between aircraft improved the height estimate, even as the north component got worse.</p>
+<h2>What the third aircraft adds</h2>
+<p>Our MATLAB model placed three aircraft among buildings. The aircraft could see eight, six and four satellites respectively. We focused on the baseline from UAV 0 to UAV 2, the vector describing their separation in east, north and up coordinates.</p>
+<p>We first estimated the baseline from double differences (DD) of GNSS pseudoranges. We then added a direct ultra-wideband range between the two aircraft. In the cooperative relative navigation (CRN) solution, measurements involving the third aircraft also constrained the estimate. The model used weighted least squares to combine observations with different uncertainties.</p>
+<h2>One observation, three estimates</h2>
+<figure>
+<table aria-label="Absolute baseline errors in metres">
+<thead><tr><th scope="col">Error (m)</th><th scope="col">DD</th><th scope="col">DD + range</th><th scope="col">CRN</th></tr></thead>
+<tbody>
+<tr><th scope="row">East</th><td>1.20</td><td>1.10</td><td>1.10</td></tr>
+<tr><th scope="row">North</th><td>2.30</td><td>3.12</td><td>0.94</td></tr>
+<tr><th scope="row">Up</th><td>18.90</td><td>1.83</td><td>0.45</td></tr>
+<tr><th scope="row">3D</th><td>19.08</td><td>3.78</td><td>1.51</td></tr>
+</tbody></table>
+<figcaption>Absolute component errors and the 3D error norm for one simulated epoch. Values are rounded as in the group presentation, slides 19–20. The same baseline appears in all three columns.</figcaption></figure>
+<p>The first added range cut the vertical error by 17.07 m. At the same time the north error grew by 0.82 m. A distance measurement constrains separation, but several combinations of north and vertical offsets can produce a similar separation. The third aircraft helped distinguish those combinations in this example.</p>
+<h2>How representative was that result?</h2>
+<p>The 3D error fell by about 92% in this example. To see how often a method helps, we also compared cumulative error distributions under repeated noise draws. The MATLAB study used a static scene with a default of 10,000 trials. The north-error curves for the two range-assisted methods overlap in places. The advantage of cooperation depends on the component and the error threshold.</p>
+<p>These results describe one simulated geometry. Flight data with changing visibility would help test how well the comparison carries over to moving aircraft.</p>
+<p class="credits">Method reference &nbsp; J. Shen et al. (2021), <a href="https://doi.org/10.1049/rsn2.12023">Cooperative relative navigation for multi-UAV systems by exploiting GNSS and peer-to-peer ranging measurements</a>. The numbers above come from our coursework simulation.</p>
+
+<p class="credits">PolyU · Aviation Engineering · 2024/25 Programme Requirement Document<br><a href="https://www.polyu.edu.hk/aae/-/media/department/aae/programme/ae-scheme/ae-scheme-prd-2024-25_20240905.pdf#page=244">AAE4203 · B-169</a></p>
+</article></main><footer><a href="./">Yinhao Xu</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

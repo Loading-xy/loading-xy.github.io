@@ -70,11 +70,22 @@ section{margin-bottom:36px}footer{margin:42px 0 24px;font-size:14px}
 }
 @media(max-width:375px){.intro img{display:none}h1,#affiliation{max-width:none;margin-bottom:8px}}
 .award{font:italic 17px/1.5 var(--serif);color:var(--accent)}.notes .source{font:16px var(--serif)}article{scroll-margin-top:22px}article small{color:var(--secondary)}
+#course-list article time{display:block}
+.course-code{font:14px/1.55 var(--serif);color:var(--accent);display:block}
+#course-list article>div:last-child{min-width:0}
+#course-list h3 a{color:var(--text)}
+#course-list h3 a:hover{color:var(--accent)}
+.prd{font-size:14px}
+@media(max-width:680px){
+ nav{gap:clamp(11px,4vw,22px);font-size:14px}
+ #course-list article>div:first-child{display:flex;gap:14px;align-items:baseline}
+}
+@media(max-width:365px){nav{gap:10px;font-size:13px}header button{width:22px}}
 </style>
 </head>
 <body id="top">
 <header>
-<nav aria-label="Main navigation"><a href="#top">Home</a><a href="#projects">Projects</a><a href="#notes">Notes</a></nav>
+<nav aria-label="Main navigation"><a href="#top">Home</a><a href="#projects">Projects</a><a href="#coursework">Coursework</a><a href="#notes">Notes</a></nav>
 <button id="theme" aria-label="Switch theme"></button>
 </header>
 <main>
@@ -87,8 +98,12 @@ section{margin-bottom:36px}footer{margin:42px 0 24px;font-size:14px}
 </div>
 <section id="projects">
 <div class="head"><h2>Projects</h2>
-<label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input aria-label="Search projects and notes" placeholder="Search this site" type="search"></label></div>
+<label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input aria-label="Search projects, coursework and notes" placeholder="Search this site" type="search"></label></div>
 <div id="list" aria-live="polite"></div>
+</section>
+<section id="coursework">
+<div class="head"><h2>Coursework</h2><a class="prd" href="https://www.polyu.edu.hk/aae/-/media/department/aae/programme/ae-scheme/ae-scheme-prd-2024-25_20240905.pdf">Programme guide (PDF)</a></div>
+<div id="course-list" aria-live="polite"></div>
 </section>
 <section id="notes" class="notes">
 <div class="head"><h2>Notes</h2></div>
@@ -96,7 +111,7 @@ section{margin-bottom:36px}footer{margin:42px 0 24px;font-size:14px}
 </section>
 </main>
 <footer><span id="copyright"></span><a href="#top">Back to top ↑</a></footer>
-<script src="projects.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="projects.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
