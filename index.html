@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yinhao Xu | Projects and Notes</title>
-<meta name="description" content="Projects and research notes by Yinhao Xu, The Hong Kong Polytechnic University (PolyU).">
+<title>Yinhao Xu | Aviation Engineering</title>
+<meta name="description" content="Yinhao Xu, aviation engineering student at PolyU. Curriculum vitae, aircraft maintenance experience, UAV positioning projects and engineering coursework.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2376281e'/%3E%3Ctext x='7' y='25' font-size='26' fill='white' font-family='serif'%3EX%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#fbfaf7;--text:#24221f;--secondary:#615f5a;--rule:#c9c4bc;--accent:#842e22;color-scheme:light;--serif:Georgia,"Times New Roman","Songti SC",SimSun,"Noto Serif CJK SC",serif}
@@ -23,14 +23,18 @@ nav{gap:30px}
 header button{line-height:1;display:grid;place-items:center;width:32px;height:32px}
 svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .intro{padding:44px 0 40px;gap:32px}
-.intro img{width:32%;max-width:260px}
-.dark img{filter:invert(1) sepia(.45) hue-rotate(325deg);mix-blend-mode:screen}
+.dino{width:30%;max-width:245px;height:auto;flex:none;fill:currentColor;stroke:none;shape-rendering:crispEdges}
+.dino .sky{fill:var(--secondary)}
+.dino .plane{fill:var(--accent)}
+.dino .eye{fill:var(--bg)}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:var(--serif);line-height:1.3}
 h1{font-weight:normal;font-size:clamp(39px,4.4vw,50px);letter-spacing:-.025em}
 #bio{margin:12px 0 10px;max-width:475px;white-space:pre-line}
 #affiliation{color:var(--secondary);font:19px/1.5 var(--serif);margin:6px 0}
 #affiliation:empty{display:none}
+.honours{font:16px/1.55 var(--serif);margin:0 0 14px;color:var(--secondary)}
+.honours a{color:inherit}
 .links{gap:22px;font:17px/1.8 var(--serif);flex-wrap:wrap}
 .links a,.source{border-bottom:1px solid color-mix(in srgb, currentColor 42%, transparent);line-height:1.45}
 .links a:hover,.source:hover{text-decoration:none;border-color:currentColor}
@@ -58,7 +62,7 @@ footer{margin:64px 0 30px;padding-top:17px;border-top:1px solid var(--rule);font
 body{padding:0 6%;font-size:15px}
 header{min-height:58px;font-size:14px}nav{gap:22px}
 .intro{padding:31px 0 38px;display:block;position:relative}
-.intro img{position:absolute;right:0;top:21px;width:29%;max-width:115px}
+.dino{position:absolute;right:0;top:35px;width:31%;max-width:140px}
 h1{font-size:clamp(28px,8vw,40px);max-width:68%;margin-bottom:8px}
 #affiliation{font-size:16px;max-width:67%}#bio{margin-top:16px}
 h2{font-size:24px}
@@ -68,7 +72,6 @@ time{font-size:15px}h3{font-size:19px}
 .meta{gap:4px 16px;font-size:15px}.meta span:first-child{width:100%}
 section{margin-bottom:36px}footer{margin:42px 0 24px;font-size:14px}
 }
-@media(max-width:375px){.intro img{display:none}h1,#affiliation{max-width:none;margin-bottom:8px}}
 .award{font:italic 17px/1.5 var(--serif);color:var(--accent)}.notes .source{font:16px var(--serif)}article{scroll-margin-top:22px}article small{color:var(--secondary)}
 #course-list article time{display:block}
 .course-code{font:14px/1.55 var(--serif);color:var(--accent);display:block}
@@ -80,12 +83,13 @@ section{margin-bottom:36px}footer{margin:42px 0 24px;font-size:14px}
  nav{gap:clamp(11px,4vw,22px);font-size:14px}
  #course-list article>div:first-child{display:flex;gap:14px;align-items:baseline}
 }
-@media(max-width:365px){nav{gap:10px;font-size:13px}header button{width:22px}}
+@media(max-width:390px){nav{gap:10px;font-size:13px}header button{width:24px}}
+@media(max-width:350px){nav{gap:8px;font-size:12px}.links{gap:16px}}
 </style>
 </head>
 <body id="top">
 <header>
-<nav aria-label="Main navigation"><a href="#top">Home</a><a href="#projects">Projects</a><a href="#coursework">Coursework</a><a href="#notes">Notes</a></nav>
+<nav aria-label="Main navigation"><a href="#top">Home</a><a href="cv.html">CV</a><a href="#projects">Projects</a><a href="#coursework">Coursework</a><a href="#notes">Notes</a></nav>
 <button id="theme" aria-label="Switch theme"></button>
 </header>
 <main>
@@ -93,8 +97,22 @@ section{margin-bottom:36px}footer{margin:42px 0 24px;font-size:14px}
 <div><h1 id="name">Yinhao Xu</h1>
 <p id="affiliation"></p>
 <p id="bio"></p>
-<div class="links"><a id="github" href="https://github.com/Loading-xy">GitHub</a></div></div>
-<img alt="" src="island.svg?v=2">
+<p class="honours"><a href="cv.html#honours">PolyU Entry Scholarship (Academic) · Dean’s Honours List</a></p>
+<div class="links"><a href="cv.html">Curriculum vitae</a><a href="Yinhao-Xu-CV.pdf" download>CV (PDF)</a><a id="github" href="https://github.com/Loading-xy">GitHub</a></div></div>
+<svg class="dino" viewBox="0 0 100 50" aria-hidden="true" focusable="false">
+<g class="sky" opacity=".68">
+<path d="M4 13h3v-2h3V9h7v1h2v2h3v1h3v1H4zm3 0h12v-1h-1v-1h-2v-1h-5v2H8v1z" fill-rule="evenodd"/>
+<path d="M74 21h4v-2h4v-2h7v1h2v2h4v1h2v1H74zm5 0h11v-2h-2v-1h-5v2h-4z" fill-rule="evenodd"/>
+<path d="M30 9h13v.6H30zm10-2h9v.6h-9z"/>
+</g>
+<path class="plane" d="M50 4h2v1h1v1h6V5h-1V4h-1V3h3v1h1v1h2v1h5v1h2v1h-1v1h-6v1h-2v1h-1v1h-3v-1h1v-1h1V9h-7V8h-1V7h-1z"/>
+<g transform="translate(17 15)">
+<path d="M13 0h10v1h1v6h-7v1h5v1h-7v3h3v3h-1v-2h-2v3h-1v2h-1v1h-1v5h2v1h-4v-5H9v1H8v1H7v2h2v1H5v-6H4v-1H3v-1H2v-1H1v-2H0V7h1v3h1v1h1v1h2v1h2v-2h2v-1h1V9h2V1h1z"/>
+<path class="eye" d="M14 2h1.4v1.4H14z"/>
+</g>
+<path d="M74 40V26h1v-1h2v1h1v8h2v-5h1v-1h1v1h1v6h-1v1h-4v4zm0-6h-4v-1h-1v-6h1v-1h1v1h1v5h2zm12 6v-5h-2v-4h1v3h1v-5h2v7h2v-4h1v5h-3v3z"/>
+<path class="sky" d="M1 40h98v.65H1zm3 3h4v.6H4zm10 2h2v.6h-2zm18-2h8v.6h-8zm12 2h2v.6h-2zm14-2h3v.6h-3zm12 2h5v.6h-5zm19-2h3v.6h-3zM9 40v-1h4v1zm42 0v-1h2v-1h2v1h2v1z"/>
+</svg>
 </div>
 <section id="projects">
 <div class="head"><h2>Projects</h2>
@@ -111,7 +129,7 @@ section{margin-bottom:36px}footer{margin:42px 0 24px;font-size:14px}
 </section>
 </main>
 <footer><span id="copyright"></span><a href="#top">Back to top ↑</a></footer>
-<script src="projects.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="projects.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

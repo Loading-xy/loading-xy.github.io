@@ -6,7 +6,7 @@ $('#affiliation').textContent = profile.affiliation || '';
 $('#bio').textContent = profile.intro;
 $('#github').href = account;
 $('#copyright').textContent = '© ' + new Date().getFullYear() + ' ' + owner;
-document.title = owner + ' | Projects and Notes';
+document.title = owner + ' | Aviation Engineering';
 function theme(dark) {
   document.documentElement.classList.toggle('dark',dark);
   $('#theme').setAttribute('aria-label',dark?'Use light mode':'Use dark mode');
@@ -30,6 +30,7 @@ function node(tag,cls='',value='') {
 }
 
 const notes=projects.flatMap((p,index)=>p.notes.map(note=>({...note,index,p})))
+  .concat(standaloneNotes)
   .sort((a,b)=>b.date.localeCompare(a.date));
 function entry(date,title){
   const row=node('article'),body=node('div'),time=node('time','',date);
@@ -47,7 +48,7 @@ function render(){
   const matches=p=>[p.title,p.summary,p.award,p.course,p.year,p.terms,...p.tags].join(' ').toLowerCase().includes(q);
   const filtered=notes.filter(n=>matches(n.p)||[n.title,n.text,n.date].join(' ').toLowerCase().includes(q));
   const records=projects.map((p,index)=>({p,index,latest:p.year||notes.find(n=>n.index===index)?.date||''}));
-  records.sort((a,b)=>b.latest.localeCompare(a.latest));
+  records.sort((a,b)=>(b.p.featured||0)-(a.p.featured||0)||b.latest.localeCompare(a.latest));
   for(const {p,index,latest} of records){
     const hasNotes=filtered.some(n=>n.index===index);
     if(!matches(p)&&!hasNotes)continue;
@@ -97,9 +98,9 @@ function render(){
     }
     if(projects.length>1)body.prepend(node('small','',n.p.title));
     body.append(node('p','',n.text));
-    if(n.p.article==='sky-lte.html'){
-      const a=node('a','source','Read article');
-      a.href=n.p.article;
+    if(n.href||n.p.article==='sky-lte.html'){
+      const a=node('a','source',n.href?'Internship details':'Read article');
+      a.href=n.href||n.p.article;
       body.append(a);
     }
     entries.append(row);

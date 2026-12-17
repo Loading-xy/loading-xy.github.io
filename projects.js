@@ -3,7 +3,7 @@ const profile = {
   name: "Yinhao Xu",
   github: "Loading-xy",
   affiliation: "The Hong Kong Polytechnic University (PolyU)",
-  intro: "My work at PolyU spans UAV navigation, aircraft systems and manufacturing. I use this site to document simulations, workshop exercises and field tests."
+  intro: "I study aviation engineering at PolyU. My projects focus on radio positioning for UAV navigation and mountain rescue. In summer 2025, I joined the maintenance engineering team at Donghai Airlines as an intern."
 };
 
 // Copy a project object to add an entry. Use YYYY-MM-DD dates.
@@ -48,13 +48,13 @@ const projects = [
     notes: []
   },
   {
-    title: "Search and Rescue System Based on Sky-LTE",
+    title: "Search and Rescue System Based on Sky-LTE", featured: true,
     summary: "Our team studied how to locate missing hikers beyond mobile coverage using a compact LTE base station. In four prototype trials, the final position estimates were approximately 5–9 m from the known target.",
     tags: ["UAVs", "LTE", "Mountain rescue"],
     url: "https://www.polyu.edu.hk/aae/news-and-events/news/2025/20250531_the-11th-innovation-and-entrepreneurship-competition/?sc_lang=en",
     article: "sky-lte.html",
     linkLabel: "PolyU announcement",
-    award: "Third Prize, 11th Hong Kong University Students Innovation and Entrepreneurship Competition",
+    award: "Third Prize in Information Technology, 11th Hong Kong University Students Innovation and Entrepreneurship Competition",
     notes: [
       {
         date: "2025-05-31",
@@ -77,3 +77,11 @@ const projects = [
     ]
   }
 ];
+
+// Standalone notes. Keep each index unique and use dates in YYYY-MM-DD format.
+const standaloneNotes = [{
+    date:'2025-08-09',index:'placement',p:{title:'Donghai Airlines',tags:['WIE','internship','Shenzhen','maintenance']},
+    title:'Reading a wiring diagram with the maintenance team',
+    text:'At a morning briefing during my Boeing 737NG placement, I learned how engineers investigated a cockpit indication. They traced the signal through the circuit and isolated one section at a time. The wiring diagram helped explain how the same indication could point to several possible faults.',
+    href:'cv.html#experience'
+  }];
