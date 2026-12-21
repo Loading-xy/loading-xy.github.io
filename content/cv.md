@@ -17,9 +17,9 @@ Completed a 184-hour placement in the Maintenance Engineering Department in Shen
 
 Faculty of Engineering, The Hong Kong Polytechnic University
 
-### [Third Prize in Competition](https://www.polyu.edu.hk/aae/news-and-events/news/2025/20250531_the-11th-innovation-and-entrepreneurship-competition/?sc_lang=en) | May 2025
+### [Third Prize in Innovation and Entrepreneurship Competition](https://www.polyu.edu.hk/aae/news-and-events/news/2025/20250531_the-11th-innovation-and-entrepreneurship-competition/?sc_lang=en) | May 2025
 
-11th Hong Kong University Students Innovation and Entrepreneurship Competition, awarded to our four-person Sky-LTE team.
+11th Hong Kong University Students Innovation and Entrepreneurship Competition, awarded for Sky-LTE in information technology category.
 
 ### The Hong Kong Polytechnic University Entry Scholarship (Academic) | 2024
 
@@ -33,8 +33,7 @@ Reproduced a published cooperative positioning study for UAVs using MATLAB and e
 
 ### [Sky-LTE mountain rescue system](sky-lte.html) | 2025
 
-Participated in Sky-LTE project. Use UAVs as virtual base station to provide
-
+Contributed to the later stages of the Sky-LTE research project, which investigated the use of UAV-mounted LTE base stations to locate missing hikers in areas without cellular coverage. The system employed radio signal timing and least squares estimation to determine target positions. 
 
 
 ## Technical skills {#skills}
