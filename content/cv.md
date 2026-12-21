@@ -46,6 +46,3 @@ MATLAB for positioning simulations and Python for grid-based route planning with
 
 SOLIDWORKS sketches, extrusions, mirrored cuts and edge features for a robot arm base.
 
-### [Materials testing](materials.html)
-
-Tensile and three-point bending tests, adhesive joint testing and fatigue analysis at the PolyU Industrial Centre.
