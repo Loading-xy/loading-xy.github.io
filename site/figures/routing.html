@@ -1,0 +1,11 @@
+<figure class="plot">
+<div class="control"><label for="penalty">Cost per shaded cell</label><input id="penalty" type="range" min="1" max="3" step=".1" value="1.5"><output id="cost" for="penalty">1.5</output></div>
+<svg viewBox="0 0 510 210" role="img" aria-label="Path from S to G across a grid with a more expensive central strip">
+<g id="squares"></g>
+<polyline id="route" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<g fill="var(--accent)"><circle cx="45" cy="105" r="13"/><circle cx="465" cy="105" r="13"/></g>
+<g fill="var(--paper)" text-anchor="middle" font-size="16"><text x="45" y="111">S</text><text x="465" y="111">G</text></g>
+</svg>
+<p class="result" id="routeInfo" aria-live="polite"></p>
+<script src="assets/routing.js" defer></script>
+</figure>
