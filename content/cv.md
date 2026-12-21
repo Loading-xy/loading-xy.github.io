@@ -13,11 +13,11 @@ Completed a 184-hour placement in the Maintenance Engineering Department in Shen
 
 ## Honours and awards {#honours}
 
-### Dean’s Honours List | 2024/25
+### Dean’s Honours List | 2024/25 and 2025/26
 
 Faculty of Engineering, The Hong Kong Polytechnic University
 
-### [Third Prize in Information Technology](https://www.polyu.edu.hk/aae/news-and-events/news/2025/20250531_the-11th-innovation-and-entrepreneurship-competition/?sc_lang=en) | May 2025
+### [Third Prize in Competition](https://www.polyu.edu.hk/aae/news-and-events/news/2025/20250531_the-11th-innovation-and-entrepreneurship-competition/?sc_lang=en) | May 2025
 
 11th Hong Kong University Students Innovation and Entrepreneurship Competition, awarded to our four-person Sky-LTE team.
 
@@ -29,15 +29,13 @@ Awarded on admission to the BEng (Hons) Scheme in Aviation Engineering.
 
 ### [Cooperative positioning for three UAVs](positioning.html) | 2026
 
-Presented the numerical results of a group MATLAB simulation combining GNSS with ultra-wideband ranging. In one simulated epoch, 3D error fell from 19.08 m with GNSS alone to 1.51 m with cooperative ranging.
+Reproduced a published cooperative positioning study for UAVs using MATLAB and extended the original simulations to investigate different positioning scenarios. We compared GNSS-based double differencing, UWB-assisted positioning and cooperative relative navigation, examining how positioning accuracy varied across scenarios and spatial directions.
 
 ### [Sky-LTE mountain rescue system](sky-lte.html) | 2025
 
-Our team tested a mobile LTE base station for locating hikers beyond cellular coverage. In four field trials in Ma On Shan, the final position estimates were approximately 5 to 9 m from the known target.
+Participated in Sky-LTE project. Use UAVs as virtual base station to provide
 
-### [Boeing 737-800 hydraulic systems](hydraulics.html) | 2025
 
-Traced pressure and return paths in an individual systems study. Compared the normal and alternate braking circuits and examined how the returning fluid transfers heat to fuel.
 
 ## Technical skills {#skills}
 
