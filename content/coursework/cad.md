@@ -4,9 +4,9 @@ date: 2024
 course: AAE2101 / IC2105
 summary: Modelled a robot arm base in SOLIDWORKS. The sketch shows how mirroring a cut keeps the two sides aligned when a dimension changes.
 tags: SOLIDWORKS, Engineering drawing, 3D modelling
-keywords: TM8060 Industrial Centre Computer Aided Design Fundamental machining fillet chamfer shell
+keywords: Industrial Centre Computer Aided Design Fundamental machining fillet chamfer shell
 context: Engineering Communication and Fundamentals
-subtitle: Industrial Centre · TM8060 · Computer Aided Design Fundamental
+subtitle: Computer Aided Design Fundamental
 ---
 
 The challenge in modelling a robot arm base is deciding which dimensions should change together. A mirrored pair of cuts is a simple way to see the difference between drawing a shape and encoding its design intent.
