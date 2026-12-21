@@ -2,7 +2,7 @@
 title: Parametric CAD for a robot arm base
 date: 2024
 course: AAE2101 / IC2105
-summary: I modelled a robot arm base in SOLIDWORKS. The sketch shows how mirroring a cut keeps the two sides aligned when a dimension changes.
+summary: Modelled a robot arm base in SOLIDWORKS. The sketch shows how mirroring a cut keeps the two sides aligned when a dimension changes.
 tags: SOLIDWORKS, Engineering drawing, 3D modelling
 keywords: TM8060 Industrial Centre Computer Aided Design Fundamental machining fillet chamfer shell
 context: Engineering Communication and Fundamentals
