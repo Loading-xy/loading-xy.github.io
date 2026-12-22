@@ -19,6 +19,8 @@ I modelled both forms of Diamond, Gyroid, I-WP and Primitive, with an empty comb
 
 I reconstructed the reference geometry in ANSYS Fluent. The reference design places an 8 × 8 × 2 mm insert at the centre of a 20 × 10 × 2 mm chamber with 0.5 mm walls. I coupled heat transfer in the reacting gas to conduction through the insert and combustor walls.
 
+<figure style="margin:1.5rem 0"><img src="../images/tpms/combustor-geometry.webp" alt="Three-dimensional view of the planar micro-combustor with a central TPMS insert visible through the transparent walls" style="display:block;width:100%;height:auto"><figcaption style="margin-top:.5rem;font-size:.9em">Figure 1. The transparent walls show the position of the TPMS insert at the centre of the combustion chamber.</figcaption></figure>
+
 ### Numerical settings
 
 | Parameter | Setting |
@@ -80,6 +82,18 @@ I compared the axial temperature profiles of three meshes over the same 20 mm sp
 The three peak temperatures spanned about 12 K, or 1%. At +10 mm, the intermediate mesh gave a temperature about 67 K higher than the fine mesh. The downstream values changed non-monotonically with refinement, so the profiles do not establish mesh independence. The smaller differences between designs below should be interpreted cautiously.
 
 ## Results and discussion {#results}
+
+### Axial wall temperature profiles
+
+<figure style="margin:1.5rem 0"><img src="../images/tpms/sheet-temperature.webp" alt="Wall temperature along the sheet networks and empty combustor at 100 W" style="display:block;width:100%;height:auto"><figcaption style="margin-top:.5rem;font-size:.9em">Figure 2. Outer-wall centreline temperatures for the four sheet networks at 100 W. The dashed line shows the empty combustor.</figcaption></figure>
+
+For the sheet networks, the wall temperature peaked 6–7 mm from the inlet. Diamond and I-WP reached about 1350 K, while Gyroid and Primitive peaked just below 1300 K. Farther downstream, Gyroid cooled more sharply than the other three designs.
+
+<figure style="margin:1.5rem 0"><img src="../images/tpms/solid-temperature.webp" alt="Wall temperature along the solid networks and empty combustor at 100 W" style="display:block;width:100%;height:auto"><figcaption style="margin-top:.5rem;font-size:.9em">Figure 3. Outer-wall centreline temperatures for the four solid networks at 100 W. The dashed line shows the empty combustor.</figcaption></figure>
+
+The green curve in Figure 3 shows how differently the solid Gyroid behaved. Its wall temperature peaked at about 1210 K just 4 mm from the inlet. The other solid networks reached roughly 1300–1340 K near 6–7 mm. By 10 mm, the Gyroid wall had cooled to about 1050 K, roughly 160–180 K below the other three.
+
+One possible explanation is incomplete combustion in the solid Gyroid. High local flow velocities could shorten the time the mixture spends in the reaction zone, allowing some fuel to leave the chamber unburned. This would reduce heat release inside the chamber and help explain the lower wall temperature. Comparing local velocities and outlet H₂ and NH₃ mass flow rates across the four designs would help test this explanation.
 
 ### Wall temperature, pressure drop and radiation efficiency
 
