@@ -1,6 +1,6 @@
 ---
 title: Sheet and Solid TPMS Networks in an Ammonia–Hydrogen Micro-Combustor
-date: 2026
+date: 2026-10-01
 context: Independent CFD study · June 2026
 summary: I compared eight TPMS configurations in ANSYS Fluent to examine the trade-off between wall radiation and pressure drop.
 tags: CFD, ANSYS Fluent, TPMS, Reacting flow, Conjugate heat transfer
