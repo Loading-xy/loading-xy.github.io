@@ -1,5 +1,5 @@
 // 这里只负责读取和检查内容。日常写作请改 content/ 里的 Markdown。
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { marked } from './vendor/marked.mjs';
 
 export const labels = { projects: 'Projects', coursework: 'Coursework', notes: 'Notes' };
@@ -43,6 +43,49 @@ function checkLink(file, url) {
   }
 }
 
+function validDate(value, allowYear = true) {
+  if (allowYear && /^\d{4}$/.test(value)) return true;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(value);
+  return !isNaN(parsed) && parsed.toISOString().slice(0, 10) === value;
+}
+
+// 一行一条，旧网址使用可选的 {#id}。普通笔记无需标题、标签或文件头。
+function loadNotes(file) {
+  const notes = [];
+  const keywords = new Map();
+  const counts = new Map();
+  for (const [i, raw] of read(file).split('\n').entries()) {
+    const line = raw.trim();
+    if (!line || /^#+\s/.test(line)) continue;
+    if (line.startsWith('<!--') && line.endsWith('-->')) {
+      const meta = line.match(/^<!--\s*([a-z0-9-]+):\s*(.*?)\s*-->$/);
+      if (meta) keywords.set(meta[1], meta[2]);
+      continue;
+    }
+    const location = file + ':' + (i + 1);
+    const row = line.replace(/^[-*+]\s+/, '').match(/^([^|｜]+)[|｜]([^|｜]*)[|｜](.*)$/);
+    if (!row) throw Error(location + ' 请写成 - 日期 | 课程或活动 | 一句话心得');
+    const [, date, course, text] = row.map(part => part.trim());
+    if (!validDate(date)) throw Error(location + ' 日期无效，请写 YYYY 或 YYYY-MM-DD');
+    const anchor = text.match(/\s*\{#([^}]*)\}$/);
+    const summary = anchor ? text.slice(0, anchor.index).trim() : text;
+    if (!course || !summary) throw Error(location + ' 请写完整课程或活动名称及一句心得');
+    if (anchor && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(anchor[1])) {
+      throw Error(location + ' 链接标识只用小写英文、数字和短横线，例如 {#cad}');
+    }
+    const count = (counts.get(date) || 0) + 1;
+    counts.set(date, count);
+    const slug = anchor ? anchor[1] : 'note-' + date + '-' + count;
+    notes.push({
+      file: location, section: 'notes', courseNote: true, slug, date, course, summary,
+      title: course + ' · ' + date, excerpt: summary, tags: [], featured: false
+    });
+  }
+  for (const note of notes) note.keywords = keywords.get(note.slug);
+  return notes;
+}
+
 function loadEntry(section, name) {
   const file = `content/${section}/${name}`;
   const item = parseFile(file, articleFields);
@@ -58,11 +101,8 @@ function loadEntry(section, name) {
   if (section === 'coursework') requireFields(item, ['course']);
   // 课程短笔记只知道学年时可直接填写年份，不补造月日。
   const courseNote = section === 'notes' && !!item.course && !!item.summary && !item.body;
-  if (!/^\d{4}$/.test(item.date) || (section === 'notes' && !courseNote)) {
-    const parsed = new Date(item.date);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(item.date) || isNaN(parsed) || parsed.toISOString().slice(0, 10) !== item.date) {
-      throw Error(`${file} 日期无效，请填写 YYYY-MM-DD`);
-    }
+  if (!validDate(item.date, section !== 'notes' || courseNote)) {
+    throw Error(`${file} 日期无效，请检查年份或 YYYY-MM-DD`);
   }
   if (item.repo && !/^[\w-]+\/[\w-][\w.-]*$/.test(item.repo)) {
     throw Error(`${file} repo 应为 用户名/仓库名`);
@@ -89,16 +129,21 @@ export function loadContent() {
   const profile = parseFile('content/profile.md', profileFields);
   requireFields(profile, ['name', 'discipline', 'body']);
   checkLink(profile.file, profile.programmeGuide);
-  const entries = Object.keys(labels).flatMap(section =>
-    readdirSync('content/' + section)
+  const entries = Object.keys(labels).flatMap(section => {
+    // 新列表存在时只读这一份，原目录可以保留备份，也可以整目录移走。
+    if (section === 'notes' && existsSync('content/notes.md')) {
+      return loadNotes('content/notes.md');
+    }
+    return readdirSync('content/' + section)
       .filter(name => name.endsWith('.md'))
       .map(name => loadEntry(section, name))
-      .filter(Boolean)
-  );
+      .filter(Boolean);
+  });
   const index = new Map();
   const reserved = ['index','cv','top','theme','projects','coursework','notes','list','course-list','entries','bio','name','copyright','affiliation','search'];
   for (const item of entries) {
     if (reserved.includes(item.slug) || index.has(item.slug)) {
+      if (item.courseNote) throw Error(`${item.file} 标识 ${item.slug} 重复或已保留。新增笔记时请去掉复制的 {#标识}。`);
       throw Error(`${item.file} 名称重复或已保留，请更换文件名`);
     }
     index.set(item.slug, item);
