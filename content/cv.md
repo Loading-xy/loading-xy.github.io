@@ -17,15 +17,16 @@ Completed a 184-hour placement in the Maintenance Engineering Department in Shen
 
 Faculty of Engineering, The Hong Kong Polytechnic University
 
-### [Third Prize in 11th Hong Kong University Students Innovation and Entrepreneurship Competition](https://www.polyu.edu.hk/aae/news-and-events/news/2025/20250531_the-11th-innovation-and-entrepreneurship-competition/?sc_lang=en) | May 2025
-
- [Sky-LTE](sky-lte.html#recognition) in Information Technology category 
-
 ### The Hong Kong Polytechnic University Entry Scholarship (Academic) | 2024
 
 Awarded on admission to the BEng (Hons) Scheme in Aviation Engineering.
 
-## Selected projects {#projects}
+### [Third Prize in 11th Hong Kong University Students Innovation and Entrepreneurship Competition](https://www.polyu.edu.hk/aae/news-and-events/news/2025/20250531_the-11th-innovation-and-entrepreneurship-competition/?sc_lang=en) | May 2025
+
+[Sky-LTE](sky-lte.html#recognition) in Information Technology category 
+
+
+## Projects {#projects}
 
 ### [Cooperative UAV Positioning · Numerical Simulation and Research Reproduction](positioning.html) | 2026
 
