@@ -160,3 +160,20 @@ footer {
 body {
   overflow-wrap: anywhere;
 }
+@media (min-width: 561px) {
+  article > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 24px;
+  }
+
+  article > div > span {
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  article > div > h3 {
+    min-width: 0;
+  }
+}
