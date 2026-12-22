@@ -21,7 +21,7 @@
 - 中间一栏可写课程号、`Internship`、`Competition` 或 `Paper reading`。分隔符支持 `|` 和 `｜`。最后一栏直接写纯文本，支持中文及英文。
 - 不需要新建文件，也不用填 `title`、`topic`、`course` 或 `summary`。日期、活动和心得会参与搜索。想展示方法、图表或代码时，用下面的项目或课程模板。
 - 原有四条末尾的 `{#routing}`、`{#cad}` 等标识用于保留旧网址和 CV 链接，修改原句时请保留。新增一行时不要复制这些标识。需要长期引用新笔记时，可自定义唯一的 `{#mesh-check}`，通过 `index.html#mesh-check` 访问。没有标识时，链接编号会随同日条目的顺序变化。
-- 文件底部的注释保留旧搜索词。只要 `content/notes.md` 存在，构建就只读这份清单，原 `content/notes/` 目录留作备份。以后在旧目录添加或修改文件不会更新主页。
+- Notes 统一维护在 `content/notes.md`。文件底部的注释保留旧搜索词，旧版分散笔记已清理。
 
 ## 发布文章
 
@@ -144,7 +144,7 @@ linkLabel: Reference paper
 Analysed and presented the results of 10,000 Monte Carlo trials comparing three cooperative positioning methods.
 ```
 
-省略自定义段落时会使用首页简短摘要。`@` 只支持已发布的项目或课程。CV 中原有的 `routing.html` 和 `cad.html` 链接会自动跳到对应的首页笔记。
+省略自定义段落时会使用首页简短摘要。`@` 只支持已发布的项目或课程。CV 的 Technical skills 使用一行 Markdown 链接。Python 和 SolidWorks 分别指向 `index.html#routing` 和 `index.html#cad`，MATLAB 和 ANSYS 分别指向 `positioning.html#simulation` 和 `tpms.html#method`。修改目标时请同步更新链接。
 
 ### 常用字段
 
