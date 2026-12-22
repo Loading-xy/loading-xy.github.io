@@ -38,4 +38,7 @@ Joined Sky-LTE in its final stages. Studied how a UAV uses LTE signal timing and
 
 ## Technical skills {#skills}
 
-### [MATLAB](positioning.html#simulation) · [Python](index.html#routing) · [ANSYS](tpms.html#method) · [SolidWorks](index.html#cad)
+### [MATLAB](positioning.html#simulation) 
+### [Python](index.html#routing) 
+### [ANSYS](tpms.html#method) 
+### [SolidWorks](index.html#cad)
