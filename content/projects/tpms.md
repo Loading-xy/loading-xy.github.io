@@ -124,6 +124,16 @@ Switching to a solid network reduced pressure drop in every pair. Its effect on 
 
 At this operating point, Diamond solid and I-WP solid illustrate the design trade-off. Diamond solid delivered 1.2 percentage points more radiation efficiency at an additional 7.0 Pa of pressure drop. Further mesh checks would help determine how reliably the simulations distinguish these two designs.
 
+## Further Research and Reflections
+
+The comparison between sheet and solid TPMS networks raised a further question: how can geometric parameters be optimised to balance heat transfer enhancement, combustion completeness and pressure loss?
+
+A potential extension of this study would involve a systematic parametric investigation of porosity, input power and ammonia blending ratio. Particular attention could be given to the interaction between local flow velocity, residence time and chemical reaction rates, especially in configurations exhibiting signs of incomplete combustion.
+
+Another direction would be to develop machine learning surrogate models using CFD-generated datasets to predict thermal and hydraulic performance across a wider design space. Combined with multi-objective optimisation, such models could help identify promising TPMS configurations while reducing the computational cost of repeated numerical simulations.
+
+This project strengthened my interest in understanding the physical mechanisms behind numerical results and motivated me to explore how machine learning can complement conventional CFD in engineering design and optimisation.
+
 ## Reference
 
 Huang, Z., Sun, X., Liu, Z., Liu, H., Tu, Y., & Peng, Q. (2026). [Orthogonal design of TPMS configuration for improving heat transfer and radiation power in micro-scale combustor firing binary mixtures of H₂/NH₃/CH₄ fuel](https://doi.org/10.1016/j.applthermaleng.2026.132053). *Applied Thermal Engineering*, 302, 132053.
