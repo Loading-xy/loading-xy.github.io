@@ -146,7 +146,7 @@ function home(profile, entries) {
   </div>
   ${Object.keys(labels).map(section => renderSection(section, entries)).join('\n')}
 </main>
-<footer><span id="copyright">© ${new Date().getFullYear()} ${esc(profile.name)}</span><a href="#top">Back to top ↑</a></footer>`);
+<footer><span><span id="copyright">© ${new Date().getFullYear()} ${esc(profile.name)}</span><small style="display:block;margin-top:4px;line-height:1.5">This website was designed and developed with assistance from ChatGPT.</small></span><a href="#top">Back to top ↑</a></footer>`);
 }
 
 function article(profile, item) {
