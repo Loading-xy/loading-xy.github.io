@@ -1,0 +1,9 @@
+---
+title: A* path planning on a weighted grid
+date: 2024
+course: AAE1001
+topic: note
+summary: By varying the cost of crossing a grid in Python, I learned when A* would choose a longer route to avoid expensive cells.
+tags: Python, A* search, Path planning
+keywords: Route planning weighted grid AI and Data Analytics in Aerospace and Aviation Engineering traversal cost
+---
