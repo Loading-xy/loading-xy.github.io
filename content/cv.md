@@ -17,9 +17,9 @@ Completed a 184-hour placement in the Maintenance Engineering Department in Shen
 
 Faculty of Engineering, The Hong Kong Polytechnic University
 
-### [Third Prize in Information Technology](https://www.polyu.edu.hk/aae/news-and-events/news/2025/20250531_the-11th-innovation-and-entrepreneurship-competition/?sc_lang=en) | May 2025
+### [Third Prize in 11th Hong Kong University Students Innovation and Entrepreneurship Competition](https://www.polyu.edu.hk/aae/news-and-events/news/2025/20250531_the-11th-innovation-and-entrepreneurship-competition/?sc_lang=en) | May 2025
 
-[Sky-LTE](sky-lte.html#recognition) · 11th Hong Kong University Students Innovation and Entrepreneurship Competition
+ [Sky-LTE](sky-lte.html#recognition)in Information Technology category 
 
 ### The Hong Kong Polytechnic University Entry Scholarship (Academic) | 2024
 
