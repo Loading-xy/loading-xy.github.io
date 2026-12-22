@@ -13,15 +13,18 @@ Completed a 184-hour placement in the Maintenance Engineering Department in Shen
 
 ## Honours and awards {#honours}
 
-### Dean’s Honours List | 2024/25 and 2025/26
+### Dean’s Honours List 
+| 2024/25 and 2025/26
 
 Faculty of Engineering, The Hong Kong Polytechnic University
 
-### The Hong Kong Polytechnic University Entry Scholarship (Academic) | 2024
+### The Hong Kong Polytechnic University Entry Scholarship (Academic) 
+| 2024
 
 Awarded on admission to the BEng (Hons) Scheme in Aviation Engineering.
 
-### [Third Prize in 11th Hong Kong University Students Innovation and Entrepreneurship Competition](https://www.polyu.edu.hk/aae/news-and-events/news/2025/20250531_the-11th-innovation-and-entrepreneurship-competition/?sc_lang=en) | May 2025
+### [Third Prize in 11th Hong Kong University Students Innovation and Entrepreneurship Competition](https://www.polyu.edu.hk/aae/news-and-events/news/2025/20250531_the-11th-innovation-and-entrepreneurship-competition/?sc_lang=en) 
+| May 2025
 
 [Sky-LTE](sky-lte.html#recognition) in Information Technology category 
 
