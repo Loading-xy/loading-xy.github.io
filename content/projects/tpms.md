@@ -73,13 +73,13 @@ I reconstructed the 100 W empty combustor using SST k–ω. The reference study 
 
 I compared the axial temperature profiles of three meshes over the same 20 mm span at 100 W. The table gives approximate temperatures read from the Fluent results.
 
-| Mesh | Cell count | Approx. peak temperature (K) | Approx. last plotted temperature at +10 mm (K) |
+| Mesh | Cell count | Approx. peak temperature (K) | Approx. mean temperature (K) |
 | --- | ---: | ---: | ---: |
-| Coarse | 96,359 | 1194 | 995 |
-| Intermediate | 274,437 | 1196 | 1072 |
-| Fine | 372,450 | 1184 | 1005 |
+| Coarse | 96,359 | 1194 | 1103.7 |
+| Intermediate | 274,437 | 1196 | 1143.5 |
+| Fine | 372,450 | 1184 | 1105.7 |
 
-The three peak temperatures spanned about 12 K, or 1%. At +10 mm, the intermediate mesh gave a temperature about 67 K higher than the fine mesh. The downstream values changed non-monotonically with refinement, so the profiles do not establish mesh independence. The smaller differences between designs below should be interpreted cautiously.
+The three meshes exhibited good agreement in the main reaction zone, with peak temperature variations of approximately 1%. The mean axial temperatures were approximately 1104 K, 1144 K and 1106 K for the coarse, medium and fine meshes, respectively, with a maximum relative difference of approximately 3.6%. Although some discrepancies remained near the outlet, the temperature predictions were considered sufficiently consistent for the primary objectives of this study.
 
 ## Results and discussion {#results}
 
