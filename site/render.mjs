@@ -54,7 +54,7 @@ ${body}
 }
 
 function displayDate(item) {
-  if (item.section !== 'notes' || item.date.length === 4) return item.date.slice(0, 4);
+  if (item.date.length === 4) return item.date;
   return new Date(item.date).toLocaleDateString('en-GB', {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
   });
@@ -192,7 +192,7 @@ function curriculum(profile, cv, entries) {
       if (!item) throw Error(`content/cv.md 找不到项目或课程：${slug}。请检查文件名和 draft。`);
       const title = esc(item.title).replace(/([\\\[\]*_`|])/g, '\\$1');
       const description = custom?.trim() || esc(shortText(item)).replace(/([\\\[\]*_`])/g, '\\$1');
-      return `### [${title}](${detailPath(item)}) | ${displayDate(item)}\n\n${description}\n\n`;
+      return `### [${title}](${detailPath(item)}) | ${item.date.slice(0, 4)}\n\n${description}\n\n`;
     });
 
   // 保留原来的简历源文件，将已转成笔记的技能链接直达首页对应位置。
