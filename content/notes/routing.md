@@ -1,6 +1,6 @@
 ---
 title: A* path planning on a weighted grid
-date: 2024
+date: 2024-10-2
 course: AAE1001
 topic: note
 summary: By varying the cost of crossing a grid in Python, I learned when A* would choose a longer route to avoid expensive cells.
