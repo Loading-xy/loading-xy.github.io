@@ -6,11 +6,28 @@
 
 简短心得集中在 [content/notes.md](content/notes.md)，新增一条只要加一行。项目和重要课程成果各用一篇独立文章。CV 单独维护。
 
+## 快速发布
+
+首页右上角 **+ New** 打开写作模板。选择类型，填写内容，再点击“在 GitHub 中继续”。登录有写入权限的账户，核对文件名及正文，点击 Commit changes 并确认。提交到 main 后原有 Pages 工作流会自动构建。若仓库要求审核，先合并到 main。未登录或无权限的访客不能直接写入仓库。
+
+短文使用 GitHub 新建文件链接预填。内容会进入跳转地址，请勿填写私密资料。长文会尝试复制正文，在新页面粘贴。若登录后丢失内容，回原标签复制 Markdown 或下载 .md 后上传至提示的目录。图片先上传到 content/images/，提交后在正文引用，例如 `![Velocity field](images/flow.png)`。修改已发布文章请直接编辑对应文件，重复新建会生成另一条记录。
+
+- 精选项目、竞赛放在 content/projects/。
+- 课堂短笔记、课程报告放在 content/coursework/，短笔记没有正文，直接在首页展示。
+- 课外记录放在 content/notes/。原 content/notes.md 的记录仍保留并可继续编辑。
+- 修改仓库名或分支时，更新 site/assets/write.js 和 site/templates/write.html 内的链接。
+
+## 首页分区
+
+简介和 CV 在最前面。Selected Projects & Competitions 收录精选项目和比赛，设为 featured 的条目按日期倒序排列。Course Notes 同时收录课程长文和短笔记。Activity Log 是课外活动时间线。
+
+编辑 `content/notes.md` 时，在 `## Course Notes` 下写课堂推导和练习，在 `## Activity Log` 下写课外活动。请保留这两个标题。完整的课程报告仍放到 `content/coursework/`。首页链接为 `#projects`、`#coursework` 和 `#log`。
+
 ## 发布 Notes
 
 1. 打开上方的 **直接编辑 Notes**。在现有列表中另起一行，照下面的例子填写日期、课程或活动、一句话心得。每条占一行。
 2. 点击 **Commit changes**，提交到 `main` 或将修改合并到 `main`。
-3. 在 [Publish website](https://github.com/Loading-xy/loading-xy.github.io/actions/workflows/pages.yml) 看本次提交。`build` 和 `deploy` 都成功后，打开[首页 Notes](https://loading-xy.github.io/#notes) 检查。
+3. 在 [Publish website](https://github.com/Loading-xy/loading-xy.github.io/actions/workflows/pages.yml) 看本次提交。`build` 和 `deploy` 都成功后，打开[课程笔记](https://loading-xy.github.io/#coursework) 或 [课外记录](https://loading-xy.github.io/#log) 检查。
 
 ```markdown
 - 2026-12-22 | AAE3008 | I learned to choose the reference length for the Reynolds number based on the flow geometry.

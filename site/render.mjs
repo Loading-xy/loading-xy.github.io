@@ -18,7 +18,7 @@ const styles = {
     main h3 a { display: inline; text-decoration: underline; text-underline-offset: 4px;
       text-decoration-thickness: 1px; text-decoration-color: var(--rule) }
     main h3 a:is(:hover,:focus-visible) { color: var(--accent); text-decoration-color: currentColor }
-    .notes .course-note p { margin: 0; color: var(--text); line-height: 1.65 }
+    .course-note p { margin: 0; color: var(--text); line-height: 1.65 }
     .course-note:target p { box-shadow: -3px 0 var(--accent); padding-left: 12px }
     @media (max-width: 680px) {
       .course-note .note-date { display: flex; align-items: baseline; gap: 12px }
@@ -92,12 +92,12 @@ function renderEntry(item) {
   if (item.courseNote) {
     return `<article class="course-note" id="${item.slug}" aria-label="${esc(item.title)}" data-related="${esc(item.related)}" data-keywords="${esc(item.title + ' ' + info)}">
     <div class="note-date">${time}<span class="course-code">${esc(item.course)}</span></div>
-    <p>${esc(item.summary)}</p>
+    <p>${esc(item.summary)}${item.slug === 'sky-lte-update' ? ' ' + link('sky-lte.html#recognition', 'Sky-LTE ↗') : ''}</p>
   </article>`;
   }
   const summary = shortText(item);
   return `<article id="${item.slug}" data-keywords="${esc(info)}" data-related="${esc(item.related)}">
-    ${item.course ? `<div>${time}<span class="course-code">${esc(item.course)}</span></div>` : time}
+    <div>${time}<span class="course-code">${esc(item.course || (item.context === 'Competition' || item.award || item.slug === 'sky-lte' ? 'Competition' : 'Research project'))}</span></div>
     <div>
       <h3>${link(detailPath(item), item.title)}</h3>
       ${summary ? `<p>${esc(summary)}</p>` : ''}
@@ -111,13 +111,14 @@ function renderSection(section, entries) {
   const extra = {
     projects: `<label>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-      <input id="search" aria-label="Search projects, coursework and notes" placeholder="Search this site" type="search">
+      <input id="search" aria-label="Search projects, course notes and activities" placeholder="Search this site" type="search">
     </label>`,
     coursework: '',
     notes: ''
   };
-  return `<section id="${section}" class="${section}">
-    <div class="head"><h2>${labels[section]}</h2>${extra[section]}</div>
+  return `<section id="${section === 'notes' ? 'log' : section}" class="${section}">
+    ${section === 'coursework' ? '<span id="notes" class="anchor"></span>' : ''}
+    <div class="head"><h2>${esc(labels[section])}</h2>${extra[section]}</div>
     <div id="${listId}" aria-live="polite">
       ${rows.map(renderEntry).join('\n')}
       <p class="empty"${rows.length ? ' hidden' : ''}>${rows.length ? 'No matching entries.' : 'No entries yet.'}</p>
@@ -127,11 +128,11 @@ function renderSection(section, entries) {
 
 function home(profile, entries) {
   const intro = markdown(profile.body);
-  const navigation = Object.entries(labels).map(([id, title]) => link('#' + id, title)).join('\n');
+  const navigation = Object.entries({projects:'Projects', coursework:'Course Notes', log:'Activity Log'}).map(([id, title]) => link('#' + id, title)).join('\n');
   return page('home', profile.name + ' | ' + profile.discipline, intro.replace(/<[^>]*>/g, '').trim(), `
 <header>
   <nav aria-label="Main navigation">${navigation}</nav>
-  <button id="theme" aria-label="Switch theme" hidden></button>
+  <div class="tools"><a href="write.html" title="Create a new entry" aria-label="New entry">+ New</a><button id="theme" aria-label="Switch theme" hidden></button></div>
 </header>
 <main>
   <div class="intro">
@@ -140,7 +141,7 @@ function home(profile, entries) {
       <p id="affiliation">${esc(profile.affiliation)}</p>
       <div id="bio">${intro}</div>
       ${profile.honours ? `<p class="honours">${esc(profile.honours)}</p>` : ''}
-      <div class="links"><a href="cv.html">Curriculum vitae</a></div>
+      <div class="links"><a href="cv.html">Curriculum vitae (CV) ↗</a></div>
     </div>
     ${read('site/templates/dinosaur.svg')}
   </div>
@@ -164,7 +165,7 @@ function article(profile, item) {
   const content = item.body ? markdown(item.body) : `<p>${esc(item.excerpt)}</p>`;
 
   return page('article', item.title + ' | ' + profile.name, item.excerpt, `
-<nav>${link('index.html#' + item.section, '← ' + labels[item.section])}<span>${esc(profile.name)}</span></nav>
+<nav>${link('index.html#' + (item.section === 'notes' ? 'log' : item.section), '← ' + labels[item.section])}<span>${esc(profile.name)}</span></nav>
 <main>
   <article>
     <header>
@@ -184,7 +185,7 @@ function article(profile, item) {
 // 可选简写：在 content/cv.md 的栏目下写 ### @sky-lte。
 // 原来的手写条目原样保留。简写后另起一段可自定义个人贡献。
 function curriculum(profile, cv, entries) {
-  const projects = new Map(entries.filter(item => item.section !== 'notes')
+  const projects = new Map(entries.filter(item => !item.courseNote)
     .map(item => [item.slug, item]));
   const source = cv.replace(/^### @([a-z0-9-]+)[ \t]*$([\s\S]*?)(?=^#{2,3} |(?![\s\S]))/gm,
     (block, slug, custom) => {
@@ -206,12 +207,13 @@ function curriculum(profile, cv, entries) {
   <header><h1>${esc(profile.name)}</h1><span>Curriculum vitae</span></header>
   ${cvBody}
 </main>
-<footer><a href="index.html#coursework">Coursework</a><a href="#top">Back to top ↑</a></footer>`);
+<footer><a href="index.html#coursework">Course Notes</a><a href="#top">Back to top ↑</a></footer>`);
 }
 
 export function renderPages({ profile, entries, cv }) {
   const pages = new Map([
     ['index.html', home(profile, entries)],
+    ['write.html', read('site/templates/write.html')],
     ['cv.html', curriculum(profile, cv, entries)]
   ]);
   for (const item of entries) {

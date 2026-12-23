@@ -1,15 +1,18 @@
 # Notes
 
-<!-- 在下面加一行即可。用英文或全角竖线分隔三项，行尾的 {#...} 只用于保留旧链接。 -->
-<!-- - YYYY-MM-DD | 课程或活动 | 一句话心得 -->
+<!-- 在对应的二级标题下加一行，格式为 - 日期 | 课程号或活动 | 正文。保留原记录末尾的锚点。 -->
 
-- 2026-09-28 | AAE3008 | Studying the Navier–Stokes equations helped understand how different physical assumptions, such as incompressibility and steady flow, are expressed mathematically and simplify the governing equations.
-- 2025-08-09 | Internship | At Donghai Airlines, I learned to use Boeing 737NG technical manuals and took part in routine aircraft inspections under supervision. {#maintenance}
-- 2025-05-31 | Competition | Helped present the Sky-LTE project, which won Third Prize in Information Technology at the 11th Hong Kong University Students Innovation and Entrepreneurship Competition. {#sky-lte-update}
-- 2024-11-11 | AAE2101 / IC2105 | While modelling a robot arm base in SOLIDWORKS, I learned to mirror a cut across the centre plane so both sides stayed aligned as dimensions changed. {#cad}
-- 2024-10-02 | AAE1001 | By varying the cost of crossing a grid in Python, learned how different algorithms process considering the set goal. {#routing}
+## Course Notes
 
-<!-- 以下保留旧站搜索词，日常新增笔记不用填写。 -->
+- 2026-09-28 | AAE3008 | I simplified the Navier–Stokes equations for steady, incompressible flow. Steady flow removes the local acceleration term, but a fluid particle can still accelerate as it moves through a changing velocity field. {#note-2026-09-28-1}
+- 2024-11-11 | AAE2101 / IC2105 | I mirrored a cut across the centre plane of a robot arm base in SOLIDWORKS so that both sides stayed aligned when I changed the dimensions. {#cad}
+- 2024-10-02 | AAE1001 | I varied the cost of crossing individual cells in a Python grid to see how the choice of route changed. {#routing}
+
+## Activity Log
+
+- 2025-08-09 | Internship | I completed a 184-hour placement at Donghai Airlines in Shenzhen, working with Boeing 737NG maintenance manuals and joining routine inspections under supervision. {#maintenance}
+- 2025-05-31 | Competition | Our team received Third Prize in Information Technology at the 11th Hong Kong University Students Innovation and Entrepreneurship Competition. {#sky-lte-update}
+
 <!-- maintenance: Aircraft maintenance at Donghai Airlines WIE Internship Shenzhen maintenance -->
 <!-- sky-lte-update: Presenting Sky-LTE at the innovation competition Sky-LTE Research dissemination SkyLTE Sky LTE PolyU UAV field trials award positioning error -->
 <!-- routing: A* path planning on a weighted grid Python A* search Path planning Route planning weighted grid AI and Data Analytics in Aerospace and Aviation Engineering traversal cost -->

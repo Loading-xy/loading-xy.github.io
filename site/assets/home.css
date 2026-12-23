@@ -378,3 +378,39 @@ h3 a:hover {
 .notes .meta .source:hover {
   text-decoration: underline;
 }
+
+.anchor { display:block; scroll-margin-top:20px }
+.head,nav { flex-wrap:wrap }
+#bio { max-width: 550px }
+.projects article>div:first-child,.course-note .note-date { display:flex; flex-direction:column }
+main .course-code { font: 500 13px/1.55 "Segoe UI",sans-serif; letter-spacing:.015em }
+main .course-note p { max-width: 74ch }
+main .head { align-items:baseline }
+main .head label { align-self:center }
+
+@media(max-width:680px) {
+  .projects article>div:first-child,.course-note .note-date { flex-direction:row; align-items:baseline; gap:12px; flex-wrap:wrap }
+  header nav { padding-block:10px; row-gap:4px }
+  .head { gap:6px }
+  .head h2 { font-size:clamp(21px,5.7vw,24px) }
+  .projects .head label { flex-basis:100% }
+  .projects .head input { flex:1; min-width:0; font-size:16px }
+}
+
+footer {gap: 14px; flex-wrap:wrap}
+footer a {white-space:nowrap}
+@media(min-width:681px){footer span:first-child {flex:1}}
+
+.tools { display:flex; align-items:center; gap:14px; flex:none }
+.tools a { color:var(--accent); font-size:14px; white-space:nowrap }
+header { gap:12px }
+@media(max-width:480px){
+ .tools { gap:6px }
+ header nav { font-size:13px; gap:9px }
+ header { gap:6px }
+}
+@media(max-width:360px){
+ header {flex-wrap:wrap; padding-bottom:5px;gap:0}
+ header nav {width:100%;justify-content:space-between;padding-bottom:2px}
+ .tools {width:100%;justify-content:space-between}
+}

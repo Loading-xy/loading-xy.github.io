@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xu Yinhao | Aviation Engineering</title>
+  <meta name="description" content="I’m a third-year Aviation Engineering student at PolyU. I’ve used computational fluid dynamics (CFD) to study heat transfer and pressure loss in a micro-combustor. I’m now exploring how machine learning can help predict aerodynamic performance and guide airfoil design.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2376281e'/%3E%3Ctext x='7' y='25' font-size='26' fill='white' font-family='serif'%3EX%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/home.css">
+  <style>
+    .intro { padding-block: 35px 28px }
+    main section { margin-bottom: 34px }
+    main article { padding-top: 15px }
+    main article + article { margin-top: 14px }
+    main article p { margin-top: 3px; font-size: 15px; line-height: 1.55; color: var(--secondary) }
+    main h3 a { display: inline; text-decoration: underline; text-underline-offset: 4px;
+      text-decoration-thickness: 1px; text-decoration-color: var(--rule) }
+    main h3 a:is(:hover,:focus-visible) { color: var(--accent); text-decoration-color: currentColor }
+    .course-note p { margin: 0; color: var(--text); line-height: 1.65 }
+    .course-note:target p { box-shadow: -3px 0 var(--accent); padding-left: 12px }
+    @media (max-width: 680px) {
+      .course-note .note-date { display: flex; align-items: baseline; gap: 12px }
+      .intro { padding-block: 31px 28px }
+      main article { gap: 2px }
+    }</style>
+  <script src="assets/theme.js"></script>
+  <script src="assets/search.js" defer></script>
+</head>
+<body id="top">
+
+<header>
+  <nav aria-label="Main navigation"><a href="#projects">Projects</a>
+<a href="#coursework">Course Notes</a>
+<a href="#log">Activity Log</a></nav>
+  <div class="tools"><a href="write.html" title="Create a new entry" aria-label="New entry">+ New</a><button id="theme" aria-label="Switch theme" hidden></button></div>
+</header>
+<main>
+  <div class="intro">
+    <div>
+      <h1 id="name">Xu Yinhao</h1>
+      <p id="affiliation">The Hong Kong Polytechnic University (PolyU)</p>
+      <div id="bio"><p>I’m a third-year Aviation Engineering student at PolyU. I’ve used computational fluid dynamics (CFD) to study heat transfer and pressure loss in a micro-combustor. I’m now exploring how machine learning can help predict aerodynamic performance and guide airfoil design.</p>
+</div>
+      <p class="honours">PolyU Entry Scholarship (Academic) · Dean’s Honours List (2024/25-2025/26)</p>
+      <div class="links"><a href="cv.html">Curriculum vitae (CV) ↗</a></div>
+    </div>
+    <svg class="dino" viewBox="0 0 100 50" aria-hidden="true" focusable="false">
+<g class="sky" opacity=".68">
+<path d="M4 13h3v-2h3V9h7v1h2v2h3v1h3v1H4zm3 0h12v-1h-1v-1h-2v-1h-5v2H8v1z" fill-rule="evenodd"/>
+<path d="M74 21h4v-2h4v-2h7v1h2v2h4v1h2v1H74zm5 0h11v-2h-2v-1h-5v2h-4z" fill-rule="evenodd"/>
+<path d="M30 9h13v.6H30zm10-2h9v.6h-9z"/>
+</g>
+<path class="plane" d="M50 4h2v1h1v1h6V5h-1V4h-1V3h3v1h1v1h2v1h5v1h2v1h-1v1h-6v1h-2v1h-1v1h-3v-1h1v-1h1V9h-7V8h-1V7h-1z"/>
+<g transform="translate(17 15)">
+<path d="M13 0h10v1h1v6h-7v1h5v1h-7v3h3v3h-1v-2h-2v3h-1v2h-1v1h-1v5h2v1h-4v-5H9v1H8v1H7v2h2v1H5v-6H4v-1H3v-1H2v-1H1v-2H0V7h1v3h1v1h1v1h2v1h2v-2h2v-1h1V9h2V1h1z"/>
+<path class="eye" d="M14 2h1.4v1.4H14z"/>
+</g>
+<path d="M74 40V26h1v-1h2v1h1v8h2v-5h1v-1h1v1h1v6h-1v1h-4v4zm0-6h-4v-1h-1v-6h1v-1h1v1h1v5h2zm12 6v-5h-2v-4h1v3h1v-5h2v7h2v-4h1v5h-3v3z"/>
+<path class="sky" d="M1 40h98v.65H1zm3 3h4v.6H4zm10 2h2v.6h-2zm18-2h8v.6h-8zm12 2h2v.6h-2zm14-2h3v.6h-3zm12 2h5v.6h-5zm19-2h3v.6h-3zM9 40v-1h4v1zm42 0v-1h2v-1h2v1h2v1z"/>
+</svg>
+
+  </div>
+  <section id="projects" class="projects">
+    
+    <div class="head"><h2>Selected Projects &amp; Competitions</h2><label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="search" aria-label="Search projects, course notes and activities" placeholder="Search this site" type="search">
+    </label></div>
+    <div id="list" aria-live="polite">
+      <article id="tpms" data-keywords="2026-10-01 Diamond Gyroid I-WP Primitive ammonia hydrogen NH3 H2 micro-combustor MTPV sheet solid network porosity Independent CFD study · June 2026 I compared eight TPMS configurations in ANSYS Fluent to examine the trade-off between wall radiation and pressure drop. CFD ANSYS Fluent TPMS Reacting flow Conjugate heat transfer" data-related="">
+    <div><time datetime="2026-10-01">1 Oct 2026</time><span class="course-code">Research project</span></div>
+    <div>
+      <h3><a href="tpms.html">Sheet and Solid TPMS Networks in an Ammonia–Hydrogen Micro-Combustor</a></h3>
+      <p>I compared eight TPMS configurations in ANSYS Fluent to examine the trade-off between wall radiation and pressure drop.</p>
+    </div>
+  </article>
+<article id="sky-lte" data-keywords="2025-05-31 SkyLTE Sky LTE mountain rescue technical analysis research dissemination presentation competition time of arrival ToA ITSP GNSS positioning error pseudorange DJI Matrice 350 USRP PolyU The Hong Kong Polytechnic University Third Prize in Information Technology, 11th Hong Kong University Students Innovation and Entrepreneurship Competition I interpreted results from four field trials and helped present how a UAV could locate a missing hiker’s phone using LTE signals. UAV LTE Wireless Positioning Least Squares Search and Rescue" data-related="">
+    <div><time datetime="2025-05-31">31 May 2025</time><span class="course-code">Competition</span></div>
+    <div>
+      <h3><a href="sky-lte.html">Search and Rescue System Based on Sky-LTE</a></h3>
+      <p>I interpreted results from four field trials and helped present how a UAV could locate a missing hiker’s phone using LTE signals.</p>
+    </div>
+  </article>
+      <p class="empty" hidden>No matching entries.</p>
+    </div>
+  </section>
+<section id="coursework" class="coursework">
+    <span id="notes" class="anchor"></span>
+    <div class="head"><h2>Course Notes</h2></div>
+    <div id="course-list" aria-live="polite">
+      <article id="positioning" data-keywords="2026-11-13 cooperative relative navigation CRN peer-to-peer P2P UWB double differencing DD satellite visibility drone swarms WLS CDF relative positioning numerical simulation research reproduction V2X Guidance and Navigation Our group reproduced a three-UAV positioning study in MATLAB and compared three navigation methods across 10,000 Monte Carlo trials. MATLAB GNSS UWB Weighted least squares Monte Carlo simulation" data-related="">
+    <div><time datetime="2026-11-13">13 Nov 2026</time><span class="course-code">AAE4203</span></div>
+    <div>
+      <h3><a href="positioning.html">Cooperative Positioning for UAV Swarms Using GNSS and Peer-to-Peer Ranging</a></h3>
+      <p>Our group reproduced a three-UAV positioning study in MATLAB and compared three navigation methods across 10,000 Monte Carlo trials.</p>
+    </div>
+  </article>
+<article class="course-note" id="note-2026-09-28-1" aria-label="AAE3008 · 2026-09-28" data-related="" data-keywords="AAE3008 · 2026-09-28 2026-09-28 I simplified the Navier–Stokes equations for steady, incompressible flow. Steady flow removes the local acceleration term, but a fluid particle can still accelerate as it moves through a changing velocity field.">
+    <div class="note-date"><time datetime="2026-09-28">28 Sept 2026</time><span class="course-code">AAE3008</span></div>
+    <p>I simplified the Navier–Stokes equations for steady, incompressible flow. Steady flow removes the local acceleration term, but a fluid particle can still accelerate as it moves through a changing velocity field.</p>
+  </article>
+<article class="course-note" id="cad" aria-label="AAE2101 / IC2105 · 2024-11-11" data-related="" data-keywords="AAE2101 / IC2105 · 2024-11-11 2024-11-11 Parametric CAD for a robot arm base SOLIDWORKS CAD Parametric modelling Robot arm mechanical design Industrial Centre engineering drawing symmetric features 3D modelling I mirrored a cut across the centre plane of a robot arm base in SOLIDWORKS so that both sides stayed aligned when I changed the dimensions.">
+    <div class="note-date"><time datetime="2024-11-11">11 Nov 2024</time><span class="course-code">AAE2101 / IC2105</span></div>
+    <p>I mirrored a cut across the centre plane of a robot arm base in SOLIDWORKS so that both sides stayed aligned when I changed the dimensions.</p>
+  </article>
+<article class="course-note" id="routing" aria-label="AAE1001 · 2024-10-02" data-related="" data-keywords="AAE1001 · 2024-10-02 2024-10-02 A* path planning on a weighted grid Python A* search Path planning Route planning weighted grid AI and Data Analytics in Aerospace and Aviation Engineering traversal cost I varied the cost of crossing individual cells in a Python grid to see how the choice of route changed.">
+    <div class="note-date"><time datetime="2024-10-02">2 Oct 2024</time><span class="course-code">AAE1001</span></div>
+    <p>I varied the cost of crossing individual cells in a Python grid to see how the choice of route changed.</p>
+  </article>
+      <p class="empty" hidden>No matching entries.</p>
+    </div>
+  </section>
+<section id="log" class="notes">
+    
+    <div class="head"><h2>Activity Log</h2></div>
+    <div id="entries" aria-live="polite">
+      <article class="course-note" id="maintenance" aria-label="Internship · 2025-08-09" data-related="" data-keywords="Internship · 2025-08-09 2025-08-09 Aircraft maintenance at Donghai Airlines WIE Internship Shenzhen maintenance I completed a 184-hour placement at Donghai Airlines in Shenzhen, working with Boeing 737NG maintenance manuals and joining routine inspections under supervision.">
+    <div class="note-date"><time datetime="2025-08-09">9 Aug 2025</time><span class="course-code">Internship</span></div>
+    <p>I completed a 184-hour placement at Donghai Airlines in Shenzhen, working with Boeing 737NG maintenance manuals and joining routine inspections under supervision.</p>
+  </article>
+<article class="course-note" id="sky-lte-update" aria-label="Competition · 2025-05-31" data-related="" data-keywords="Competition · 2025-05-31 2025-05-31 Presenting Sky-LTE at the innovation competition Sky-LTE Research dissemination SkyLTE Sky LTE PolyU UAV field trials award positioning error Our team received Third Prize in Information Technology at the 11th Hong Kong University Students Innovation and Entrepreneurship Competition.">
+    <div class="note-date"><time datetime="2025-05-31">31 May 2025</time><span class="course-code">Competition</span></div>
+    <p>Our team received Third Prize in Information Technology at the 11th Hong Kong University Students Innovation and Entrepreneurship Competition. <a href="sky-lte.html#recognition">Sky-LTE ↗</a></p>
+  </article>
+      <p class="empty" hidden>No matching entries.</p>
+    </div>
+  </section>
+</main>
+<footer><span><span id="copyright">© 2026 Xu Yinhao</span><small style="display:block;margin-top:4px;line-height:1.5">This website was designed and developed with assistance from ChatGPT.</small></span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

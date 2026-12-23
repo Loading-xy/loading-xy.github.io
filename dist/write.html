@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>新建记录 · Xu Yinhao</title>
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/write.css">
+<script src="assets/theme.js"></script>
+<script defer src="assets/write.js"></script>
+</head>
+<body>
+<header><a href="index.html">← Xu Yinhao</a><button id="theme" aria-label="切换主题" hidden></button></header>
+<main>
+<h1>新建记录</h1>
+<p class="hint">选择模板，填写内容。最后在 GitHub 登录并确认提交。</p>
+<form id="editor" autocomplete="off">
+<fieldset><legend>发布到</legend><div class="choices">
+<label><input type="radio" name="kind" value="note" checked>课程短笔记</label>
+<label><input type="radio" name="kind" value="course">课程小项目</label>
+<label><input type="radio" name="kind" value="project">项目与竞赛</label>
+<label><input type="radio" name="kind" value="log">课外记录</label>
+</div></fieldset>
+<div class="pair">
+<label>日期<input id="day" type="date" required min="1900-01-01" max="9999-12-31"></label>
+<label id="category"><span id="categoryName">课程编号</span><input id="code" required maxlength="60" placeholder="AAE3008"></label>
+<label hidden id="projectType">项目类型<select id="type"><option>Research project</option><option>Competition</option></select></label>
+</div>
+<label id="heading" hidden>标题<input id="title" maxlength="150"></label>
+<label><span id="prompt">课堂笔记</span><textarea id="summary" rows="3" required></textarea></label>
+<label id="long" hidden>详情 · Markdown<textarea rows="9" id="body"></textarea></label>
+<div id="media" hidden><a href="https://github.com/Loading-xy/loading-xy.github.io/upload/main/content/images" target="_blank" rel="noopener noreferrer">上传配图 ↗</a>　正文可用 <code>![图注](images/flow.png)</code></div>
+<details><summary>预览 Markdown</summary><textarea id="source" aria-label="Markdown 源码" readonly rows="8"></textarea></details>
+<p id="path"></p>
+<p class="hint" id="hint"></p>
+<div class="actions"><button id="submit" type="submit">在 GitHub 中继续 ↗</button><button id="copy" type="button">复制 Markdown</button><button id="save" type="button">下载 .md</button></div>
+<p id="status" role="status"></p>
+</form>
+<footer><a id="upload" target="_blank" rel="noopener noreferrer">上传已有文件 ↗</a><a href="https://github.com/Loading-xy/loading-xy.github.io/edit/main/content/notes.md" target="_blank" rel="noopener noreferrer">编辑旧笔记 ↗</a><a href="https://github.com/Loading-xy/loading-xy.github.io/actions" target="_blank" rel="noopener noreferrer">发布状态 ↗</a></footer>
+</main></body></html>

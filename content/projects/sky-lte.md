@@ -1,7 +1,7 @@
 ---
 title: Search and Rescue System Based on Sky-LTE
 date: 2025-05-31
-summary: We studied how Sky-LTE uses a UAV to locate a hiker’s phone and presented the findings, earning Third Prize in Information Technology.
+summary: I interpreted results from four field trials and helped present how a UAV could locate a missing hiker’s phone using LTE signals.
 tags: UAV, LTE, Wireless Positioning, Least Squares, Search and Rescue
 keywords: SkyLTE Sky LTE mountain rescue technical analysis research dissemination presentation competition time of arrival ToA ITSP GNSS positioning error pseudorange DJI Matrice 350 USRP PolyU
 featured: true

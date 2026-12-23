@@ -2,7 +2,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { marked } from './vendor/marked.mjs';
 
-export const labels = { projects: 'Projects', coursework: 'Coursework', notes: 'Notes' };
+export const labels = { projects: 'Selected Projects & Competitions', coursework: 'Course Notes', notes: 'Activity Log' };
 export const read = path => readFileSync(path, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
 
 const profileFields = 'name discipline affiliation honours programmeGuide';
@@ -53,10 +53,13 @@ function validDate(value, allowYear = true) {
 // 一行一条，旧网址使用可选的 {#id}。普通笔记无需标题、标签或文件头。
 function loadNotes(file) {
   const notes = [];
+  let section = 'coursework';
   const keywords = new Map();
   const counts = new Map();
   for (const [i, raw] of read(file).split('\n').entries()) {
     const line = raw.trim();
+    if (line === '## Course Notes') section = 'coursework';
+    if (line === '## Activity Log') section = 'notes';
     if (!line || /^#+\s/.test(line)) continue;
     if (line.startsWith('<!--') && line.endsWith('-->')) {
       const meta = line.match(/^<!--\s*([a-z0-9-]+):\s*(.*?)\s*-->$/);
@@ -78,7 +81,7 @@ function loadNotes(file) {
     counts.set(date, count);
     const slug = anchor ? anchor[1] : 'note-' + date + '-' + count;
     notes.push({
-      file: location, section: 'notes', courseNote: true, slug, date, course, summary,
+      file: location, section, courseNote: true, slug, date, course, summary,
       title: course + ' · ' + date, excerpt: summary, tags: [], featured: false
     });
   }
@@ -100,7 +103,7 @@ function loadEntry(section, name) {
   requireFields(item, ['title', 'date']);
   if (section === 'coursework') requireFields(item, ['course']);
   // 课程短笔记只知道学年时可直接填写年份，不补造月日。
-  const courseNote = section === 'notes' && !!item.course && !!item.summary && !item.body;
+  const courseNote = (section === 'notes' || section === 'coursework') && !!item.course && !!item.summary && !item.body;
   if (!validDate(item.date, section !== 'notes' || courseNote)) {
     throw Error(`${file} 日期无效，请检查年份或 YYYY-MM-DD`);
   }
@@ -130,9 +133,11 @@ export function loadContent() {
   requireFields(profile, ['name', 'discipline', 'body']);
   checkLink(profile.file, profile.programmeGuide);
   const entries = Object.keys(labels).flatMap(section => {
-    // 新列表存在时只读这一份，原目录可以保留备份，也可以整目录移走。
+    // Keep the existing list alongside single-entry Markdown files.
     if (section === 'notes' && existsSync('content/notes.md')) {
-      return loadNotes('content/notes.md');
+      const log = existsSync('content/notes') ? readdirSync('content/notes')
+        .filter(name => name.endsWith('.md')).map(name => loadEntry('notes', name)).filter(Boolean) : [];
+      return [...loadNotes('content/notes.md'), ...log];
     }
     return readdirSync('content/' + section)
       .filter(name => name.endsWith('.md'))
@@ -140,7 +145,7 @@ export function loadContent() {
       .filter(Boolean);
   });
   const index = new Map();
-  const reserved = ['index','cv','top','theme','projects','coursework','notes','list','course-list','entries','bio','name','copyright','affiliation','search'];
+  const reserved = ['index','cv','write','log','top','theme','projects','coursework','notes','list','course-list','entries','bio','name','copyright','affiliation','search'];
   for (const item of entries) {
     if (reserved.includes(item.slug) || index.has(item.slug)) {
       if (item.courseNote) throw Error(`${item.file} 标识 ${item.slug} 重复或已保留。新增笔记时请去掉复制的 {#标识}。`);
