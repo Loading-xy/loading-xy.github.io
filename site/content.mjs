@@ -1,5 +1,6 @@
+import { aliases } from './aliases.mjs';
 // 这里只负责读取和检查内容。日常写作请改 content/ 里的 Markdown。
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { marked } from './vendor/marked.mjs';
 
 export const labels = { projects: 'Selected Projects & Competitions', coursework: 'Course Notes', notes: 'Activity Log' };
@@ -51,44 +52,6 @@ function validDate(value, allowYear = true) {
 }
 
 // 一行一条，旧网址使用可选的 {#id}。普通笔记无需标题、标签或文件头。
-function loadNotes(file) {
-  const notes = [];
-  let section = 'coursework';
-  const keywords = new Map();
-  const counts = new Map();
-  for (const [i, raw] of read(file).split('\n').entries()) {
-    const line = raw.trim();
-    if (line === '## Course Notes') section = 'coursework';
-    if (line === '## Activity Log') section = 'notes';
-    if (!line || /^#+\s/.test(line)) continue;
-    if (line.startsWith('<!--') && line.endsWith('-->')) {
-      const meta = line.match(/^<!--\s*([a-z0-9-]+):\s*(.*?)\s*-->$/);
-      if (meta) keywords.set(meta[1], meta[2]);
-      continue;
-    }
-    const location = file + ':' + (i + 1);
-    const row = line.replace(/^[-*+]\s+/, '').match(/^([^|｜]+)[|｜]([^|｜]*)[|｜](.*)$/);
-    if (!row) throw Error(location + ' 请写成 - 日期 | 课程或活动 | 一句话心得');
-    const [, date, course, text] = row.map(part => part.trim());
-    if (!validDate(date)) throw Error(location + ' 日期无效，请写 YYYY 或 YYYY-MM-DD');
-    const anchor = text.match(/\s*\{#([^}]*)\}$/);
-    const summary = anchor ? text.slice(0, anchor.index).trim() : text;
-    if (!course || !summary) throw Error(location + ' 请写完整课程或活动名称及一句心得');
-    if (anchor && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(anchor[1])) {
-      throw Error(location + ' 链接标识只用小写英文、数字和短横线，例如 {#cad}');
-    }
-    const count = (counts.get(date) || 0) + 1;
-    counts.set(date, count);
-    const slug = anchor ? anchor[1] : 'note-' + date + '-' + count;
-    notes.push({
-      file: location, section, courseNote: true, slug, date, course, summary,
-      title: section === 'coursework' ? (summary.length > 72 ? summary.slice(0,69).trimEnd() + '…' : summary) : course + ' · ' + date, excerpt: summary, tags: [], featured: false
-    });
-  }
-  for (const note of notes) note.keywords = keywords.get(note.slug);
-  return notes;
-}
-
 function loadEntry(section, name) {
   const file = `content/${section}/${name}`;
   const item = parseFile(file, articleFields);
@@ -132,18 +95,14 @@ export function loadContent() {
   const profile = parseFile('content/profile.md', profileFields);
   requireFields(profile, ['name', 'discipline', 'body']);
   checkLink(profile.file, profile.programmeGuide);
-  const entries = Object.keys(labels).flatMap(section => {
-    // Keep the existing list alongside single-entry Markdown files.
-    if (section === 'notes' && existsSync('content/notes.md')) {
-      const log = existsSync('content/notes') ? readdirSync('content/notes')
-        .filter(name => name.endsWith('.md')).map(name => loadEntry('notes', name)).filter(Boolean) : [];
-      return [...loadNotes('content/notes.md'), ...log];
-    }
-    return readdirSync('content/' + section)
-      .filter(name => name.endsWith('.md'))
-      .map(name => loadEntry(section, name))
-      .filter(Boolean);
-  });
+  const entries = Object.keys(labels).flatMap(section =>
+    readdirSync('content/' + section)
+      .filter(name => name.endsWith('.md') && !Object.hasOwn(aliases, name.slice(0,-3)))
+      .map(name => loadEntry(section, name)).filter(Boolean));
+  for (const [legacy, current] of Object.entries(aliases)) {
+    const item = entries.find(entry => entry.slug === current);
+    if (item) item.legacy = legacy;
+  }
   const index = new Map();
   const reserved = ['index','cv','write','log','top','theme','projects','coursework','notes','list','course-list','entries','bio','name','copyright','affiliation','search'];
   for (const item of entries) {
@@ -156,7 +115,7 @@ export function loadContent() {
   entries.sort((a, b) => Number(b.featured) - Number(a.featured) ||
     b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));
   for (const note of entries.filter(item => item.related)) {
-    const parent = index.get(note.related);
+    const parent = index.get(aliases[note.related] || note.related);
     if (!parent || parent.section === 'notes') {
       throw Error(`${note.file} 找不到已发布的项目或课程 ${note.related}，请检查 related`);
     }

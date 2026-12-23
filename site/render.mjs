@@ -63,13 +63,11 @@ function displayDate(item) {
 function byline(item) {
   const date = displayDate(item);
   const parts = item.section === 'notes'
-    ? [date, item.parent?.title || item.topic]
+    ? [date, item.course || item.parent?.title || item.topic]
     : item.course ? [item.course, item.context, date] : [date, item.context];
   return parts.filter(Boolean).join(' · ');
 }
 
-// Activity log redirects retain their original URLs.
-const notePath = item => 'index.html#' + item.slug;
 const detailPath = item => item.slug + '.html';
 
 // 首页和 CV 只取第一句。完整说明、图表、奖项和项目链接留在详情页。
@@ -89,15 +87,9 @@ function renderEntry(item) {
   const time = `<time datetime="${item.date}">${esc(displayDate(item))}</time>`;
   const info = [item.date, item.keywords, item.context, item.award, item.excerpt,
     item.parent?.title, item.topic, ...item.tags].filter(Boolean).join(' ');
-  if (item.courseNote && item.section === 'notes') {
-    return `<article class="course-note" id="${item.slug}" aria-label="${esc(item.title)}" data-related="${esc(item.related)}" data-keywords="${esc(item.title + ' ' + info)}">
-    <div class="note-date">${time}<span class="course-code">${esc(item.course)}</span></div>
-    <p>${esc(item.summary)}${item.slug === 'sky-lte-update' ? ' ' + link('sky-lte.html#recognition', 'Sky-LTE ↗') : ''}</p>
-  </article>`;
-  }
-  const summary = item.section === 'coursework' ? (item.title === item.summary ? '' : item.summary || shortText(item)) : shortText(item);
-  return `<article class="${item.section === 'coursework' ? 'course-card' : 'entry'}" id="${item.slug}" data-keywords="${esc(info)}" data-related="${esc(item.related)}">
-    <div>${time}<span class="course-code">${esc(item.course || (item.context === 'Competition' || item.award || item.slug === 'sky-lte' ? 'Competition' : 'Research project'))}</span></div>
+  const summary = item.summary || shortText(item);
+  return `<article class="${item.section === 'projects' ? 'entry' : 'course-card'}" id="${item.legacy || item.slug}" data-keywords="${esc(info)}" data-related="${esc(item.related)}">
+    <div>${time}<span class="course-code">${esc(item.course || (item.context === 'Competition' || item.award || item.legacy === 'sky-lte' ? 'Competition' : 'Research project'))}</span></div>
     <div>
       <h3>${link(detailPath(item), item.title)}</h3>
       ${summary ? `<p>${esc(summary)}</p>` : ''}
@@ -147,7 +139,7 @@ function home(profile, entries) {
   </div>
   ${Object.keys(labels).map(section => renderSection(section, entries)).join('\n')}
 </main>
-<footer><span><span id="copyright">© ${new Date().getFullYear()} ${esc(profile.name)}</span><small style="display:block;margin-top:4px;line-height:1.5">This website was designed and developed with assistance from ChatGPT.</small></span><a href="#top">Back to top ↑</a></footer>`);
+<footer><span><span id="copyright">© ${new Date().getFullYear()} ${esc(profile.name)}</span><small style="display:block;margin-top:4px;line-height:1.5">Site design and development assisted by ChatGPT.</small></span><a href="#top">Back to top ↑</a></footer>`);
 }
 
 function article(profile, item) {
@@ -185,7 +177,7 @@ function article(profile, item) {
 // 可选简写：在 content/cv.md 的栏目下写 ### @sky-lte。
 // 原来的手写条目原样保留。简写后另起一段可自定义个人贡献。
 function curriculum(profile, cv, entries) {
-  const projects = new Map(entries.filter(item => item.section !== 'notes')
+  const projects = new Map(entries
     .map(item => [item.slug, item]));
   const source = cv.replace(/^### @([a-z0-9-]+)[ \t]*$([\s\S]*?)(?=^#{2,3} |(?![\s\S]))/gm,
     (block, slug, custom) => {
@@ -196,11 +188,7 @@ function curriculum(profile, cv, entries) {
       return `### [${title}](${detailPath(item)}) | ${item.date.slice(0, 4)}\n\n${description}\n\n`;
     });
 
-  // 保留原来的简历源文件，将已转成笔记的技能链接直达首页对应位置。
-  const noteLinks = new Map(entries.filter(item => item.courseNote && item.section === 'notes')
-    .map(item => [detailPath(item), notePath(item)]));
-  const cvBody = renderCV(source).replace(/href="([^"]+)"/g, (attr, href) =>
-    noteLinks.has(href) ? `href="${noteLinks.get(href)}"` : attr);
+  const cvBody = renderCV(source);
   return page('cv', 'Curriculum vitae | ' + profile.name, profile.name + ' · ' + profile.discipline, `
 <nav><a href="index.html">← Home</a></nav>
 <main>
@@ -213,20 +201,18 @@ function curriculum(profile, cv, entries) {
 export function renderPages({ profile, entries, cv }) {
   const pages = new Map([
     ['index.html', home(profile, entries)],
-    ['write.html', read('site/templates/write.html')],
+    ['write.html', read('site/templates/write.html').replace('id="known">[]', 'id="known">'+JSON.stringify(entries.map(e=>e.slug)))],
     ['cv.html', curriculum(profile, cv, entries)]
   ]);
   for (const item of entries) {
-    if (item.courseNote && item.section === 'notes') {
-      const target = notePath(item);
-      pages.set(detailPath(item), `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(item.title)} | ${esc(profile.name)}</title>
-<meta http-equiv="refresh" content="0;url=${target}">
-<link rel="canonical" href="${target}"></head>
-<body>${link(target, 'View note · ' + item.title)}</body></html>`);
-      continue;
+    if (item.legacy) {
+      const target = detailPath(item);
+      pages.set(item.legacy+'.html',`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>${esc(item.title)}</title><link rel="canonical" href="${target}">
+<script>location.replace("${target}" + location.search + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0;url=${target}"></noscript></head>
+<body>${link(target,item.title)}</body></html>`);
     }
     pages.set(detailPath(item), article(profile, item));
   }

@@ -1,15 +1,29 @@
 ## Education {#education}
 
-### The Hong Kong Polytechnic University | 2024 – present
+### The Hong Kong Polytechnic University | 2024–present
 
-BEng (Hons) Scheme in Aviation Engineering  
+BEng (Hons) Scheme in Aviation Engineering, expected graduation in 2028  
 Department of Aeronautical and Aviation Engineering
 
-## Industry experience {#experience}
+## Research and selected projects {#projects}
 
-### Engineering Intern, Donghai Airlines | Jul – Aug 2025
+### [Thermal and hydraulic performance of TPMS micro-combustors](2026-10-01-thermal-and-hydraulic-performance-of-tpms-micro-combustors.html) | Jun–Oct 2026
 
-Completed a 184-hour placement in the Maintenance Engineering Department in Shenzhen. Worked with Boeing 737NG technical manuals, studied fleet monitoring and took part in routine aircraft inspections under supervision.
+Reconstructed a published reference geometry in ANSYS Fluent, assessed mesh sensitivity and compared eight porous inserts with an empty chamber. Quantified the effects of network representation and topology on wall temperature, radiation efficiency and pressure drop.
+
+### [Cooperative UAV positioning](2026-11-13-cooperative-uav-positioning-with-gnss-and-inter-aircraft-ranging.html) | Oct–Nov 2026
+
+Analysed and presented results from a four-person MATLAB replication study. Compared three relative positioning estimators across 10,000 Monte Carlo trials and examined how satellite geometry affected directional errors.
+
+### [Sky-LTE radio localisation for mountain rescue](2025-05-31-uav-based-radio-localisation-for-mountain-rescue.html#involvement) | May 2025
+
+Interpreted four field trials conducted by the original research team. Contributed to the competition report and presentation on signal timing, range estimation and the limitations of the recorded localisation results.
+
+## Engineering experience {#experience}
+
+### [Engineering Intern, Donghai Airlines](2025-08-09-aircraft-maintenance-placement-at-donghai-airlines.html) | Jul–Aug 2025
+
+Completed a 184-hour placement in the Maintenance Engineering Department in Shenzhen. Consulted Boeing 737NG technical manuals, studied fleet monitoring and participated in routine aircraft inspections under supervision.
 
 ## Honours and awards {#honours}
 
@@ -17,32 +31,17 @@ Completed a 184-hour placement in the Maintenance Engineering Department in Shen
 
 Faculty of Engineering, The Hong Kong Polytechnic University
 
-### The Hong Kong Polytechnic University Entry Scholarship (Academic) | 2024
+### [Third Prize in Information Technology](2025-05-31-sky-lte-competition-award-in-information-technology.html) | May 2025
 
-Awarded on admission to the BEng (Hons) Scheme in Aviation Engineering.
+Sky-LTE, 11th Hong Kong University Students Innovation and Entrepreneurship Competition
 
-### [Third Prize in 11th Hong Kong University Students Innovation and Entrepreneurship Competition](https://www.polyu.edu.hk/aae/news-and-events/news/2025/20250531_the-11th-innovation-and-entrepreneurship-competition/?sc_lang=en) | May 2025
+### PolyU Entry Scholarship (Academic) | 2024
 
-[Sky-LTE](sky-lte.html#recognition) in Information Technology category 
-
-
-## Projects {#projects}
-
-### [TPMS Micro-Combustor · CFD Modelling and Thermal Performance Analysis](tpms.html) | Jun – Oct 2026
-
-Conducted an independent CFD study of ammonia–hydrogen micro-combustors in ANSYS Fluent. Reproduced a published computational model, performed mesh sensitivity analysis and compared eight sheet- and solid-based TPMS configurations. Investigated the effects of geometric topology on wall temperature, radiation efficiency and pressure drop.
-
-### [Cooperative UAV Positioning · Numerical Simulation and Research Reproduction](positioning.html) | Oct. 2026
-
-Reproduced a cooperative navigation study in MATLAB as part of a four-person team. Analysed and presented results from 10,000 Monte Carlo trials comparing GNSS double differencing, UWB-assisted ranging and multi-UAV cooperative estimation under restricted satellite visibility.
-
-### [Sky-LTE · Technical analysis and research dissemination](sky-lte.html#involvement) | May 2025
-
-Joined Sky-LTE and studied how a UAV uses LTE signal timing and least squares estimation to locate a phone. Interpreted results from four field trials and helped explain the system’s capabilities and limitations in the competition report and presentation.
+Awarded upon admission to the BEng (Hons) Scheme in Aviation Engineering.
 
 ## Technical skills {#skills}
 
-### [MATLAB](positioning.html#simulation) 
-### [Python](routing.html) 
-### [ANSYS](tpms.html#method) 
-### [SolidWorks](cad.html)
+### [MATLAB](2026-11-13-cooperative-uav-positioning-with-gnss-and-inter-aircraft-ranging.html#simulation)
+### [Python](2024-10-02-path-selection-on-weighted-grids.html)
+### [ANSYS Fluent](2026-10-01-thermal-and-hydraulic-performance-of-tpms-micro-combustors.html#method)
+### [SOLIDWORKS](2024-11-11-symmetry-constraints-in-parametric-cad.html)
