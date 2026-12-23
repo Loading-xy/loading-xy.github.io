@@ -18,3 +18,8 @@ summary {cursor:pointer;color:var(--accent)}#source,#path {font:13px/1.6 Consola
 .actions button {width:auto;font-size:14px}#status {color:var(--accent);font-size:14px}
 footer {margin-top:16px}footer a {color:var(--accent)}
 @media(max-width:600px){.choices {grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}#submit{width:100%}main{margin-top:22px}}
+.choices {grid-template-columns:1fr 1fr 1.45fr 1fr}
+.choices label {text-align:center;line-height:1.35;padding:11px 6px}
+#media code {overflow-wrap:anywhere}
+@media(max-width:720px){.choices{grid-template-columns:1fr 1fr}}
+form,details,form label{min-width:0}

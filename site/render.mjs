@@ -68,7 +68,7 @@ function byline(item) {
   return parts.filter(Boolean).join(' · ');
 }
 
-// 课程短笔记在首页直接显示，旧详情页地址仍可使用。
+// Activity log redirects retain their original URLs.
 const notePath = item => 'index.html#' + item.slug;
 const detailPath = item => item.slug + '.html';
 
@@ -89,14 +89,14 @@ function renderEntry(item) {
   const time = `<time datetime="${item.date}">${esc(displayDate(item))}</time>`;
   const info = [item.date, item.keywords, item.context, item.award, item.excerpt,
     item.parent?.title, item.topic, ...item.tags].filter(Boolean).join(' ');
-  if (item.courseNote) {
+  if (item.courseNote && item.section === 'notes') {
     return `<article class="course-note" id="${item.slug}" aria-label="${esc(item.title)}" data-related="${esc(item.related)}" data-keywords="${esc(item.title + ' ' + info)}">
     <div class="note-date">${time}<span class="course-code">${esc(item.course)}</span></div>
     <p>${esc(item.summary)}${item.slug === 'sky-lte-update' ? ' ' + link('sky-lte.html#recognition', 'Sky-LTE ↗') : ''}</p>
   </article>`;
   }
-  const summary = shortText(item);
-  return `<article id="${item.slug}" data-keywords="${esc(info)}" data-related="${esc(item.related)}">
+  const summary = item.section === 'coursework' ? (item.title === item.summary ? '' : item.summary || shortText(item)) : shortText(item);
+  return `<article class="${item.section === 'coursework' ? 'course-card' : 'entry'}" id="${item.slug}" data-keywords="${esc(info)}" data-related="${esc(item.related)}">
     <div>${time}<span class="course-code">${esc(item.course || (item.context === 'Competition' || item.award || item.slug === 'sky-lte' ? 'Competition' : 'Research project'))}</span></div>
     <div>
       <h3>${link(detailPath(item), item.title)}</h3>
@@ -185,7 +185,7 @@ function article(profile, item) {
 // 可选简写：在 content/cv.md 的栏目下写 ### @sky-lte。
 // 原来的手写条目原样保留。简写后另起一段可自定义个人贡献。
 function curriculum(profile, cv, entries) {
-  const projects = new Map(entries.filter(item => !item.courseNote)
+  const projects = new Map(entries.filter(item => item.section !== 'notes')
     .map(item => [item.slug, item]));
   const source = cv.replace(/^### @([a-z0-9-]+)[ \t]*$([\s\S]*?)(?=^#{2,3} |(?![\s\S]))/gm,
     (block, slug, custom) => {
@@ -197,7 +197,7 @@ function curriculum(profile, cv, entries) {
     });
 
   // 保留原来的简历源文件，将已转成笔记的技能链接直达首页对应位置。
-  const noteLinks = new Map(entries.filter(item => item.courseNote)
+  const noteLinks = new Map(entries.filter(item => item.courseNote && item.section === 'notes')
     .map(item => [detailPath(item), notePath(item)]));
   const cvBody = renderCV(source).replace(/href="([^"]+)"/g, (attr, href) =>
     noteLinks.has(href) ? `href="${noteLinks.get(href)}"` : attr);
@@ -217,7 +217,7 @@ export function renderPages({ profile, entries, cv }) {
     ['cv.html', curriculum(profile, cv, entries)]
   ]);
   for (const item of entries) {
-    if (item.courseNote) {
+    if (item.courseNote && item.section === 'notes') {
       const target = notePath(item);
       pages.set(detailPath(item), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">

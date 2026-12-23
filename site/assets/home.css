@@ -414,3 +414,8 @@ header { gap:12px }
  header nav {width:100%;justify-content:space-between;padding-bottom:2px}
  .tools {width:100%;justify-content:space-between}
 }
+
+.course-card {position:relative}
+.course-card h3 a::after {content:"";position:absolute;inset:0}
+.course-card:focus-within h3 a,.course-card:hover h3 a {color:var(--accent);text-decoration-color:currentColor}
+.course-card h3 a::before {content:"↗";float:right;font:16px/1.8 var(--serif);color:var(--accent);margin-left:12px}

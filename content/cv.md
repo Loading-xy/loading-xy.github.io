@@ -43,6 +43,6 @@ Joined Sky-LTE and studied how a UAV uses LTE signal timing and least squares es
 ## Technical skills {#skills}
 
 ### [MATLAB](positioning.html#simulation) 
-### [Python](index.html#routing) 
+### [Python](routing.html) 
 ### [ANSYS](tpms.html#method) 
-### [SolidWorks](index.html#cad)
+### [SolidWorks](cad.html)

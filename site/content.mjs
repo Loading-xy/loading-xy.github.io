@@ -82,7 +82,7 @@ function loadNotes(file) {
     const slug = anchor ? anchor[1] : 'note-' + date + '-' + count;
     notes.push({
       file: location, section, courseNote: true, slug, date, course, summary,
-      title: course + ' · ' + date, excerpt: summary, tags: [], featured: false
+      title: section === 'coursework' ? (summary.length > 72 ? summary.slice(0,69).trimEnd() + '…' : summary) : course + ' · ' + date, excerpt: summary, tags: [], featured: false
     });
   }
   for (const note of notes) note.keywords = keywords.get(note.slug);

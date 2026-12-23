@@ -6,14 +6,18 @@
 
 简短心得集中在 [content/notes.md](content/notes.md)，新增一条只要加一行。项目和重要课程成果各用一篇独立文章。CV 单独维护。
 
+## 发布权限
+
+公开的 + New 只生成 Markdown，最终由 GitHub 鉴权。工作流仅允许 Loading-xy/loading-xy.github.io 的仓库所有者在 main 上触发构建和部署，包括重新运行。其他账号、机器人或协作者的推送将跳过部署。此限制不撤销仓库写权限，也不能阻止有权限的用户修改工作流。请在 GitHub Settings 检查 Collaborators、Deploy keys、已授权的应用和 Pages 部署来源，确保没有额外写入渠道。
+
 ## 快速发布
 
-首页右上角 **+ New** 打开写作模板。选择类型，填写内容，再点击“在 GitHub 中继续”。登录有写入权限的账户，核对文件名及正文，点击 Commit changes 并确认。提交到 main 后原有 Pages 工作流会自动构建。若仓库要求审核，先合并到 main。未登录或无权限的访客不能直接写入仓库。
+首页右上角 **+ New** 打开写作模板。选择类型，填写内容，再点击“Continue to GitHub”。登录有写入权限的账户，核对文件名及正文，点击 Commit changes 并确认。提交到 main 后原有 Pages 工作流会自动构建。若仓库要求审核，先合并到 main。未登录或无权限的访客不能直接写入仓库。
 
 短文使用 GitHub 新建文件链接预填。内容会进入跳转地址，请勿填写私密资料。长文会尝试复制正文，在新页面粘贴。若登录后丢失内容，回原标签复制 Markdown 或下载 .md 后上传至提示的目录。图片先上传到 content/images/，提交后在正文引用，例如 `![Velocity field](images/flow.png)`。修改已发布文章请直接编辑对应文件，重复新建会生成另一条记录。
 
 - 精选项目、竞赛放在 content/projects/。
-- 课堂短笔记、课程报告放在 content/coursework/，短笔记没有正文，直接在首页展示。
+- 课堂短笔记、课程报告放在 content/coursework/，每条均有独立详情页，正文可选。
 - 课外记录放在 content/notes/。原 content/notes.md 的记录仍保留并可继续编辑。
 - 修改仓库名或分支时，更新 site/assets/write.js 和 site/templates/write.html 内的链接。
 
