@@ -2,9 +2,9 @@
 title: Cooperative UAV Positioning with GNSS and Inter-Aircraft Ranging
 date: 2026-11-13
 course: AAE4203
-context: Guidance and Navigation
-subtitle: A numerical replication study
-summary: We evaluated three relative positioning estimators in MATLAB using 10,000 Monte Carlo trials under restricted satellite visibility.
+courseName: Guidance and Navigation
+subtitle: Cooperative UAV Positioning with GNSS and Inter-Aircraft Ranging
+summary: I studied how satellite geometry and measurement uncertainty affect relative positioning. In a MATLAB replication study, I analysed 10,000 Monte Carlo trials to compare three estimators and explain why a lower 3D error can coincide with a larger error along one axis.
 tags: MATLAB, GNSS, UWB, Weighted least squares, Monte Carlo simulation
 keywords: cooperative relative navigation CRN peer-to-peer P2P UWB double differencing DD satellite visibility drone swarms WLS CDF relative positioning numerical simulation research reproduction V2X
 ---

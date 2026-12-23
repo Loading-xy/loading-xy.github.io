@@ -419,3 +419,8 @@ header { gap:12px }
 .course-card h3 a::after {content:"";position:absolute;inset:0}
 .course-card:focus-within h3 a,.course-card:hover h3 a {color:var(--accent);text-decoration-color:currentColor}
 .course-card h3 a::before {content:"↗";float:right;font:16px/1.8 var(--serif);color:var(--accent);margin-left:12px}
+
+main .course-subtitle { margin:4px 0 5px; font:italic 18px/1.4 var(--serif); color:var(--text) }
+main .course-card h3 { text-wrap:pretty }
+main .projects article p,main .coursework article p { margin-top:7px; line-height:1.65 }
+@media(max-width:680px){main .course-subtitle {font-size:17px}}

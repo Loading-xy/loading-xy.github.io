@@ -85,13 +85,14 @@ function shortText(item) {
 
 function renderEntry(item) {
   const time = `<time datetime="${item.date}">${esc(displayDate(item))}</time>`;
-  const info = [item.date, item.keywords, item.context, item.award, item.excerpt,
+  const info = [item.title, item.courseName, item.subtitle, item.date, item.keywords, item.context, item.award, item.excerpt,
     item.parent?.title, item.topic, ...item.tags].filter(Boolean).join(' ');
   const summary = item.summary || shortText(item);
   return `<article class="${item.section === 'projects' ? 'entry' : 'course-card'}" id="${item.legacy || item.slug}" data-keywords="${esc(info)}" data-related="${esc(item.related)}">
     <div>${time}<span class="course-code">${esc(item.course || (item.context === 'Competition' || item.award || item.legacy === 'sky-lte' ? 'Competition' : 'Research project'))}</span></div>
     <div>
-      <h3>${link(detailPath(item), item.title)}</h3>
+      <h3>${link(detailPath(item), item.courseName || item.title)}</h3>
+      ${item.courseName && item.subtitle ? `<div class="course-subtitle">${esc(item.subtitle)}</div>` : ''}
       ${summary ? `<p>${esc(summary)}</p>` : ''}
     </div>
   </article>`;
@@ -150,7 +151,7 @@ function article(profile, item) {
     item.firstNote && link(detailPath({slug: item.firstNote}), 'Related note'),
     item.section === 'coursework' && link(profile.programmeGuide, 'Programme guide (PDF)')
   ].filter(Boolean);
-  const subtitle = item.subtitle ? inline(item.subtitle) : '';
+  const subtitle = item.subtitle ? (item.courseName ? esc(item.subtitle) : inline(item.subtitle)) : '';
   // 比赛文章有时把同一奖项写进了副标题和 award，优先保留完整奖项。
   const duplicateAward = item.award && subtitle.replace(/<[^>]+>/g, '').split(' · ')
     .every(part => item.award.includes(part));
@@ -162,12 +163,13 @@ function article(profile, item) {
   <article>
     <header>
       <p class="by">${esc(byline(item))}</p>
-      <h1>${esc(item.title)}</h1>
+      <h1>${esc(item.courseName || item.title)}</h1>
       ${subtitle && !duplicateAward ? `<p>${subtitle}</p>` : ''}
       ${item.award ? `<p class="award">${esc(item.award)}</p>` : ''}
       ${item.tags.length ? `<p class="article-tags">${esc(item.tags.join(' · '))}</p>` : ''}
       ${resources.length ? `<div class="article-resources">${resources.join(' ')}</div>` : ''}
     </header>
+    ${item.section === 'projects' && item.summary ? `<section class="abstract"><h2>Abstract</h2><p>${esc(item.summary)}</p></section>` : ''}
     ${content}
   </article>
 </main>

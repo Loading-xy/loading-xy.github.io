@@ -2,7 +2,9 @@
 title: Path Selection on Weighted Grids
 date: 2024-10-02
 course: AAE1001
-summary: A weighted grid illustrates how the route of minimum cumulative cost can differ from the route with the fewest moves.
+courseName: Introduction to Artificial Intelligence and Data Analytics in Aerospace and Aviation Engineering
+subtitle: Path Selection on Weighted Grids
+summary: Using Python, I varied the cost of entering individual cells on a weighted grid. Comparing routes by step count and cumulative cost showed how the choice of objective changes the optimal path.
 tags: Python, Path planning, Discrete optimisation
 ---
 

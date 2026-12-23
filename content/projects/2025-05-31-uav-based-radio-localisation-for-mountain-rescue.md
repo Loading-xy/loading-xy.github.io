@@ -1,7 +1,7 @@
 ---
 title: UAV-Based Radio Localisation for Mountain Rescue
 date: 2025-05-31
-summary: I analysed four field trials of Sky-LTE, a UAV-mounted LTE system for estimating the location of a mobile phone in mountainous terrain.
+summary: Sky-LTE uses a UAV-mounted LTE base station to estimate a mobile phone’s position in areas with limited terrestrial coverage. We analysed range measurements and position estimates from four field trials conducted by the original research team. Final position errors ranged from approximately 5 to 9 m and were lower than the initial errors in all four trials. Fluctuations within individual trials indicate that minimum error alone overstates the consistency of localisation performance.
 tags: UAV, LTE, Wireless Positioning, Least Squares, Search and Rescue
 keywords: SkyLTE Sky LTE mountain rescue technical analysis research dissemination presentation competition time of arrival ToA ITSP GNSS positioning error pseudorange DJI Matrice 350 USRP PolyU
 featured: true

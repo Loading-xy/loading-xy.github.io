@@ -3,7 +3,7 @@ title: Thermal and Hydraulic Performance of TPMS Micro-Combustors
 date: 2026-10-01
 featured: true
 context: Independent computational study
-summary: At 100 W, solid TPMS inserts reduced the simulated pressure drop relative to sheet inserts in all four topologies, while the change in radiation efficiency depended on topology.
+summary: This study examines how the geometry of triply periodic minimal surface (TPMS) inserts affects radiative heat transfer and pressure loss in an ammonia–hydrogen micro-combustor. Three-dimensional CFD simulations at 100 W compared sheet and solid variants of four topologies with an empty chamber. Solid inserts reduced pressure drop relative to their sheet counterparts in all four cases. Solid Diamond achieved the highest radiation efficiency (30.9% versus 25.8% for the empty chamber), with a corresponding increase in pressure drop from 32.0 to 114.2 Pa.
 tags: CFD, ANSYS Fluent, TPMS, Reacting flow, Conjugate heat transfer
 keywords: Diamond Gyroid I-WP Primitive ammonia hydrogen NH3 H2 micro-combustor MTPV sheet solid network porosity
 ---

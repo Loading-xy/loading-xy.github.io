@@ -26,3 +26,7 @@
 ## 预览与权限
 
 运行 node build.mjs，打开 dist/index.html。工作流仅允许 Loading-xy/loading-xy.github.io 的所有者在 main 上触发发布。这不改变 GitHub 对协作者、应用或部署密钥的权限。公开页面不保存令牌。
+
+## 摘要与课程名称
+
+项目的 summary 同时作为首页摘要和详情页 Abstract。课程用 course 保存课程号，courseName 保存正式名称，title 保存本篇主题并用于文件名和检索。课程小项目可用 subtitle 指定副标题。summary 请概述所学理论、个人工作与结果。+ New 已内置现有四门课的名称，也可手动输入新课程。

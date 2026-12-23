@@ -2,7 +2,9 @@
 title: Symmetry Constraints in Parametric CAD
 date: 2024-11-11
 course: AAE2101 / IC2105
-summary: A mirrored cut preserves symmetry in a robot arm base when the dimensions of the source feature change.
+courseName: Engineering Communication and Fundamentals
+subtitle: Parametric Modelling of a Robot Arm Base
+summary: To examine how geometric constraints preserve symmetry, I modelled a robot arm base in SOLIDWORKS. Mirroring a cut about the centre plane allowed a single dimension to control the offsets of both features.
 tags: SOLIDWORKS, Parametric modelling, Geometric constraints
 ---
 

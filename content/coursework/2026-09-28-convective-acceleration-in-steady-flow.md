@@ -2,7 +2,8 @@
 title: Convective Acceleration in Steady Flow
 date: 2026-09-28
 course: AAE3008
-summary: A converging duct illustrates how spatial velocity gradients produce particle acceleration in a steady flow.
+courseName: Fundamental Thermal-fluid Science
+summary: I applied the chain rule to decompose fluid acceleration into local and convective terms. Using mass conservation in a converging duct, I showed why particles accelerate even when the velocity at each fixed point remains constant in time.
 tags: Fluid mechanics, Material derivative, Navier–Stokes equations
 ---
 

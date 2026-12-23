@@ -7,7 +7,7 @@ export const labels = { projects: 'Selected Projects & Competitions', coursework
 export const read = path => readFileSync(path, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
 
 const profileFields = 'name discipline affiliation honours programmeGuide';
-const articleFields = 'title date summary tags keywords context subtitle course repo url linkLabel award featured related topic draft';
+const articleFields = 'title date summary tags keywords context subtitle course courseName repo url linkLabel award featured related topic draft';
 
 // 文件头只支持单行字段。网址、标题里的后续冒号按原文保留。
 function parseFile(file, allowed) {
