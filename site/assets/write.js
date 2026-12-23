@@ -1,7 +1,7 @@
 const courses={"AAE4203": "Guidance and Navigation", "AAE3008": "Fundamental Thermal-fluid Science", "AAE2101 / IC2105": "Engineering Communication and Fundamentals", "AAE1001": "Introduction to Artificial Intelligence and Data Analytics in Aerospace and Aviation Engineering", "AAE2101": "Engineering Communication and Fundamentals", "IC2105": "Engineering Communication and Fundamentals"};
 const known=JSON.parse(document.getElementById('known').textContent);
 const $=id=>document.getElementById(id);
-const form=$('editor'), root='https://github.com/Loading-xy/loading-xy.github.io/';
+const form=$('editor'), root='https://github.com/Loading-xy/yinhao-xu.github.io/';
 const kinds={
  note:['coursework','Course code','AAE3008','Learning summary','State the principle you studied, the derivation or exercise you completed and what it demonstrated.'],
  course:['coursework','Course code','AAE4203','Learning summary','Describe what you studied, your contribution to the project and the main finding.'],
