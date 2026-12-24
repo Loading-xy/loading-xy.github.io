@@ -16,7 +16,7 @@ For a path through cells v₀, …, vₙ, the total cost is the sum of the weigh
 
 ## Illustrative example
 
-Consider a 3 × 3 grid with the start and destination at opposite ends of the middle row. The central cell costs 9 units to enter. All other cells cost 1 unit. This example illustrates the cost function independently of the original coursework data.
+Consider an illustrative 3 × 3 grid with the start and destination at opposite ends of the middle row. The central cell costs 9 units to enter. All other cells cost 1 unit.
 
 | Route | Sequence of moves | Total cost |
 | --- | --- | --- |

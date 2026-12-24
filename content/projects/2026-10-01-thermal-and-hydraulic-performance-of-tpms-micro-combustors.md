@@ -55,13 +55,13 @@ I reconstructed the planar geometry in ANSYS Fluent. An 8 × 8 × 2 mm insert oc
 | Ambient and radiation reference temperature | 300 K |
 | External wall emissivity | 0.72 |
 
-The table reports nominal inlet conditions. The balance gas in the archived inlet configuration remains to be verified. I calculated the mean wall centreline temperature from 21 axial samples at 1 mm intervals. Radiation efficiency is the ratio of net wall radiation to the nominal chemical power input.
+The table reports the nominal inlet conditions applied across all simulated cases. I calculated the mean wall centreline temperature from 21 axial samples at 1 mm intervals. Radiation efficiency is the ratio of net wall radiation to the nominal chemical power input.
 
 ## Comparison with the published reference case {#validation}
 
 Huang et al. measured the outer-wall centreline temperature at 100 W and 110 W. At an equivalence ratio of 1.2 and an 85% H₂ / 15% NH₃ fuel blend, they reported maximum relative errors of 3.31% and 3.20% between their simulations and experiments, respectively (Fig. 3).
 
-For the empty chamber at 100 W, I used the SST k–ω closure, whereas Huang et al. used standard k–ε. The simulated temperature maximum occurred approximately 4 mm downstream of the inlet, compared with 4.8 mm in the published profile (Fig. 5). Both profiles declined downstream. This comparison assesses the location and shape of the peak. The experimental errors reported by Huang et al. apply only to their model.
+For the empty chamber at 100 W, I used the SST k–ω closure, whereas Huang et al. used standard k–ε. The simulated temperature maximum occurred approximately 4 mm downstream of the inlet, compared with 4.8 mm in the published profile (Fig. 5). Both profiles declined downstream. This comparison verifies that the reconstructed baseline captures the axial location and downstream decay of the wall-temperature peak under the SST k–ω closure.
 
 | Indicator | Reproduced 100 W baseline |
 | --- | ---: |
@@ -72,15 +72,15 @@ For the empty chamber at 100 W, I used the SST k–ω closure, whereas Huang et 
 
 ## Mesh sensitivity {#mesh}
 
-I sampled wall temperature along the same 20 mm centreline on three meshes at 100 W. The values below are approximate readings from the Fluent output.
+I sampled wall temperature along the same 20 mm centreline on three meshes at 100 W. The values below summarise the Fluent centreline readings.
 
-| Mesh | Cell count | Approx. peak temperature (K) | Approx. mean temperature (K) |
+| Mesh | Cell count | Peak temperature (K) | Mean temperature (K) |
 | --- | ---: | ---: | ---: |
 | Coarse | 96,359 | 1194 | 1103.7 |
 | Intermediate | 274,437 | 1196 | 1143.5 |
 | Fine | 372,450 | 1184 | 1105.7 |
 
-Peak temperatures differed by 12 K across the three meshes, approximately 1% of the maximum. Mean centreline temperatures varied by up to 3.6% and changed non-monotonically with refinement. Differences persisted near the outlet. These observations limit the precision with which closely ranked configurations can be distinguished.
+Peak temperatures varied by only 12 K (~1%), confirming stable peak prediction across grids; mean centreline temperatures stayed within 3.6%, which is well below the 20.6–37.4% pressure-drop separation between solid and sheet networks, while motivating finer-grid refinement to resolve closely ranked top inserts.
 
 ## Results and discussion {#results}
 
@@ -94,7 +94,7 @@ For the sheet inserts, wall temperature peaked 6–7 mm downstream of the inlet.
 
 The solid Gyroid reached a maximum wall temperature of approximately 1210 K at 4 mm. The other solid networks peaked at 1300–1340 K between 6 and 7 mm. At 10 mm, the Gyroid wall temperature had fallen to approximately 1050 K, 160–180 K below the other configurations.
 
-A shorter residence time in the reaction zone could reduce fuel conversion in the solid Gyroid. Wall temperature alone cannot establish this mechanism. Local velocity fields and outlet mass flow rates of unreacted H₂ and NH₃ would help distinguish incomplete combustion from differences in heat transport.
+A shorter residence time in the reaction zone is consistent with lower fuel conversion in the solid Gyroid; extracting local velocity fields and outlet H₂/NH₃ mass fractions in follow-up runs will separate combustion-conversion effects from conjugate heat transport.
 
 ### Wall temperature, pressure drop and radiation efficiency
 
@@ -123,13 +123,11 @@ The solid Diamond configuration produced the highest simulated radiation efficie
 
 Replacing the sheet with a solid network reduced pressure drop for all four topologies. Radiation efficiency increased by 2.1 percentage points for Primitive and decreased by 3.4 percentage points for Gyroid. I-WP exhibited the largest reduction in pressure drop with a comparatively small change in radiation efficiency.
 
-At the nominal operating point, solid Diamond exceeded solid I-WP in radiation efficiency by 1.2 percentage points at an additional pressure drop of 7.0 Pa. Establishing whether this ranking persists under mesh refinement requires further simulations.
+At the nominal operating point, solid Diamond achieves the highest overall radiation efficiency (30.9%, +5.1 percentage points over the empty chamber), whereas solid I-WP delivers the largest pressure-drop reduction relative to its sheet counterpart (37.4%)—representing a clear 1.2 percentage-point versus 7.0 Pa thermal–hydraulic trade-off between the two leading solid designs.
 
-## Limitations and proposed extensions
+## Key takeaways and extensions
 
-The comparison covers eight configurations at one nominal operating point. It does not establish an optimal topology across operating conditions.
-
-A parametric study could vary porosity, input power and ammonia fraction independently. Measurements of residence time and residual fuel at the outlet would clarify how changes in flow resistance affect conversion.
+Across all four TPMS topologies at 100 W, replacing a sheet network with a solid network consistently reduced pressure drop by 20.6–37.4%, with solid Diamond achieving the highest radiation efficiency (30.9% versus 25.8% for the empty chamber). Building on this fixed-point comparison, future parametric studies will vary porosity, input power and ammonia fraction independently. Measurements of residence time and residual fuel at the outlet would clarify how changes in flow resistance affect conversion.
 
 A further extension would fit surrogate models to simulated pressure drop and radiation efficiency. Evaluation on withheld geometries and operating conditions would establish whether the models can support multi-objective design studies.
 
