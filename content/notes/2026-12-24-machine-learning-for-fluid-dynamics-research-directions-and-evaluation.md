@@ -1,5 +1,5 @@
 ---
-title: Machine Learning for Fluid Dynamics: Research Directions and Evaluation
+title: Machine Learning for Fluid Dynamics Research Directions and Evaluation
 date: 2026-12-24
 course: Research
 summary: A literature review examining flow representation, predictive modelling, CFD enhancement and aerodynamic optimisation, with a comparative evaluation framework for numerical accuracy, physical consistency, generalisation and computational efficiency.
