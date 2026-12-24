@@ -38,16 +38,6 @@ Machine learning trained on CFD data inherits limitations of the numerical and p
 
 A low residual does not guarantee mesh independence, and mesh independence does not guarantee physical accuracy.
 
-### CFD evaluation checklist
-
-- [ ] Define governing equations, assumptions, flow regime, boundary conditions and quantities of interest.
-- [ ] Assess mesh quality, near-wall resolution and y+ where relevant to the turbulence and wall-treatment models.
-- [ ] Examine residuals, conservation balances and convergence of key physical quantities.
-- [ ] Assess spatial discretization error using systematic mesh refinement and, where applicable, the Grid Convergence Index (GCI).
-- [ ] For unsteady simulations, assess time-step sensitivity and adequacy of the sampling period.
-- [ ] Compare relevant velocity profiles, pressure distributions, force coefficients or other flow quantities with appropriate reference data.
-- [ ] Record computational cost, solver settings and simulation conditions to support reproducibility.
-
 ## A comparative AI–CFD research workflow
 
 1. Define a specific fluid-mechanics problem and measurable engineering objective.
@@ -69,16 +59,23 @@ A low residual does not guarantee mesh independence, and mesh independence does 
 | Computational efficiency | Does the approach reduce end-to-end cost, accounting for data generation and training as well as inference? |
 | Engineering utility | Does the method enable a useful improvement in prediction, design or control relative to an appropriate baseline? |
 
-## Next steps
-
-The immediate priority is to develop a consistent CFD evaluation procedure through benchmark simulations in OpenFOAM. The subsequent stage will focus on one well-defined aerodynamic problem, using Python to implement and compare baseline machine-learning models before exploring more advanced physics-informed or reduced-order approaches.
-
-This sequence provides a practical basis for identifying research gaps from experimental evidence rather than selecting an AI architecture in isolation. Literature will be revisited alongside each implementation stage to guide model selection, experimental design and interpretation.
 
 ## Reading context
 
-- A03 — *Machine Learning for Fluid Mechanics* (2020): primary reading for the distinction between feature extraction and dynamical modeling.
-- A01 — *Enhancing Computational Fluid Dynamics with Machine Learning*: prior reading context.
-- A10 — *Machine Learning in Fluid Dynamics: A Critical Assessment* (2025): prior reading context for evaluating limitations of data-driven methods.
+[1] S. L. Brunton, B. R. Noack, and P. Koumoutsakos, 
+“Machine learning for fluid mechanics,” 
+*Annual Review of Fluid Mechanics*, vol. 52, 
+pp. 477–508, 2020. 
+[DOI](https://doi.org/10.1146/annurev-fluid-010719-060214)
 
-These are conceptual research notes and a proposed evaluation workflow; no new CFD simulations or machine-learning experiments are claimed.
+[2] R. Vinuesa and S. L. Brunton, 
+“Enhancing computational fluid dynamics with machine learning,” 
+*Nature Computational Science*, vol. 2, 
+pp. 358–366, 2022. 
+[DOI](https://doi.org/10.1038/s43588-022-00264-7)
+
+[3] K. Taira, G. Rigas, and K. Fukami, 
+“Machine learning in fluid dynamics: A critical assessment,” 
+*Physical Review Fluids*, vol. 10, 
+Art. no. 090701, 2025. 
+[DOI](https://doi.org/10.1103/8t52-mtb9)
