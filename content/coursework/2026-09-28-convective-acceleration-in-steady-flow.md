@@ -1,30 +1,45 @@
 ---
-title: Convective Acceleration in Steady Flow
+title: Governing Equations of Fluid Mechanics
 date: 2026-09-28
 course: AAE3008
 courseName: Fundamental Thermal-fluid Science
-summary: I applied the chain rule to decompose fluid acceleration into local and convective terms. Using mass conservation in a converging duct, I showed why particles accelerate even when the velocity at each fixed point remains constant in time.
-tags: Fluid mechanics, Material derivative, Navier–Stokes equations
+summary: Studied the continuity, momentum and energy equations, including fundamental derivations for incompressible flow.
+homeSummary: Studied the fundamental governing equations of incompressible fluid flow.
+tags: Fluid mechanics, Continuity, Navier–Stokes equations, Energy equation
 ---
 
-## Local and material rates of change
+## 1. Continuity equation
 
-A fixed probe in a steady velocity field records a constant velocity at its location. A fluid particle traversing that field may encounter a spatial gradient in velocity. The material derivative accounts for both effects.
+Conservation of mass gives the general continuity equation. For incompressible flow, it reduces to a divergence-free velocity field.
 
-For the streamwise velocity component u in Cartesian coordinates, the chain rule gives
+<div class="nav-equation"><math display="block"><mfrac><mrow><mo>∂</mo><mi>ρ</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>+</mo><mi>∇</mi><mo>·</mo><mrow><mo>(</mo><mi>ρ</mi><mi mathvariant="bold">u</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></math></div>
 
-**Du/Dt = ∂u/∂t + u ∂u/∂x + v ∂u/∂y + w ∂u/∂z.**
+<div class="nav-equation"><math display="block"><mi>∇</mi><mo>·</mo><mi mathvariant="bold">u</mi><mo>=</mo><mn>0</mn></math></div>
 
-The first term represents local acceleration. The remaining terms represent convective acceleration along the particle trajectory.
+## 2. Material derivative
 
-## Application to a converging duct
+The acceleration of a fluid particle consists of local and convective acceleration.
 
-For steady incompressible flow through an impermeable duct, continuity requires a constant volumetric flow rate Q. In a quasi-one-dimensional model, the section-averaged speed U and cross-sectional area A satisfy U = Q/A. Differentiating with respect to the axial coordinate x gives
+<div class="nav-equation"><math display="block"><mfrac><mrow><mi>D</mi><mi mathvariant="bold">u</mi></mrow><mrow><mi>D</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>∂</mo><mi mathvariant="bold">u</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>+</mo><mrow><mo>(</mo><mi mathvariant="bold">u</mi><mo>·</mo><mi>∇</mi><mo>)</mo></mrow><mi mathvariant="bold">u</mi></math></div>
 
-**dU/dx = −(Q/A²) dA/dx.**
+## 3. Navier–Stokes equations
 
-In a converging section, dA/dx < 0. For positive Q, the convective acceleration U dU/dx is therefore positive even though ∂U/∂t = 0.
+For an incompressible Newtonian fluid with constant dynamic viscosity, conservation of momentum gives
 
-## Implication for the momentum balance
+<div class="nav-equation"><math display="block"><mi>ρ</mi><mrow><mo>(</mo><mfrac><mrow><mo>∂</mo><mi mathvariant="bold">u</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>+</mo><mrow><mo>(</mo><mi mathvariant="bold">u</mi><mo>·</mo><mi>∇</mi><mo>)</mo></mrow><mi mathvariant="bold">u</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mi>∇</mi><mi>p</mi><mo>+</mo><mi>μ</mi><msup><mi>∇</mi><mn>2</mn></msup><mi mathvariant="bold">u</mi><mo>+</mo><mi>ρ</mi><mi mathvariant="bold">g</mi></math></div>
 
-Steadiness eliminates the local time derivative. Incompressibility imposes the separate constraint ∇·**u** = 0. Neither condition alone eliminates the convective term (**u**·∇)**u** from the Navier–Stokes equations.
+Neglecting the viscous term gives the Euler equation.
+
+## 4. Bernoulli equation
+
+For steady, incompressible, inviscid flow along a streamline under gravity, the Euler equation integrates to Bernoulli's equation.
+
+<div class="nav-equation"><math display="block"><mfrac><mi>p</mi><mi>ρ</mi></mfrac><mo>+</mo><mfrac><msup><mi>V</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>+</mo><mi>g</mi><mi>z</mi><mo>=</mo><mtext>constant</mtext></math></div>
+
+## 5. Thermal energy equation
+
+For an incompressible fluid with constant properties and negligible viscous dissipation, the temperature equation is
+
+<div class="nav-equation"><math display="block"><mi>ρ</mi><msub><mi>c</mi><mi>p</mi></msub><mrow><mo>(</mo><mfrac><mrow><mo>∂</mo><mi>T</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>+</mo><mi mathvariant="bold">u</mi><mo>·</mo><mi>∇</mi><mi>T</mi><mo>)</mo></mrow><mo>=</mo><mi>k</mi><msup><mi>∇</mi><mn>2</mn></msup><mi>T</mi><mo>+</mo><msub><mi>q</mi><mi>v</mi></msub></math></div>
+
+Here, qᵥ is the volumetric heat source.

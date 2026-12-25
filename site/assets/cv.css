@@ -177,3 +177,16 @@ body {
     min-width: 0;
   }
 }
+
+/* Compact CV bullet lists and linked software names. */
+article ul { margin: 4px 0 0; padding-left: 1.25em; color: var(--dim); }
+article li + li { margin-top: 2px; }
+#skills { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 22px; }
+#skills h2 { grid-column: 1 / -1; }
+#skills article { margin: 0; }
+#skills article h3 { font-size: 16px; }
+@media print { #skills article h3 { font-size: 10pt; } }
+
+@media(max-width:560px) { #skills { grid-template-columns: 1fr; } }
+#skills article p { font-size: 14px; margin-top: 2px; }
+@media print { #skills article p { font-size: 9pt; } }

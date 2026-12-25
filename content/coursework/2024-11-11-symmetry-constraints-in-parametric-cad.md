@@ -5,6 +5,7 @@ course: AAE2101 / IC2105
 courseName: Engineering Communication and Fundamentals
 subtitle: Parametric Modelling of a Robot Arm Base
 summary: To examine how geometric constraints preserve symmetry, I modelled a robot arm base in SOLIDWORKS. Mirroring a cut about the centre plane allowed a single dimension to control the offsets of both features.
+homeSummary: Completed an industrial component modelling exercise using SOLIDWORKS.
 tags: SOLIDWORKS, Parametric modelling, Geometric constraints
 ---
 

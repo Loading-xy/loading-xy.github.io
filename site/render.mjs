@@ -12,8 +12,8 @@ const styles = {
   home: `
     .intro { padding-block: 35px 28px }
     main section { margin-bottom: 34px }
-    main article { padding-top: 15px }
-    main article + article { margin-top: 14px }
+    main article { display: block; padding-top: 12px }
+    main article + article { margin-top: 12px }
     main article p { margin-top: 3px; font-size: 15px; line-height: 1.55; color: var(--secondary) }
     main h3 a { display: inline; text-decoration: underline; text-underline-offset: 4px;
       text-decoration-thickness: 1px; text-decoration-color: var(--rule) }
@@ -84,15 +84,13 @@ function shortText(item) {
 }
 
 function renderEntry(item) {
-  const time = `<time datetime="${item.date}">${esc(displayDate(item))}</time>`;
+
   const info = [item.title, item.courseName, item.subtitle, item.date, item.keywords, item.context, item.award, item.excerpt,
     item.parent?.title, item.topic, ...item.tags].filter(Boolean).join(' ');
-  const summary = item.summary || shortText(item);
+  const summary = item.homeSummary || shortText(item);
   return `<article class="${item.section === 'projects' ? 'entry' : 'course-card'}" id="${item.legacy || item.slug}" data-keywords="${esc(info)}" data-related="${esc(item.related)}">
-    <div>${time}<span class="course-code">${esc(item.course || (item.context === 'Competition' || item.award || item.legacy === 'sky-lte' ? 'Competition' : 'Research project'))}</span></div>
     <div>
-      <h3>${link(detailPath(item), item.courseName || item.title)}</h3>
-      ${item.courseName && item.subtitle ? `<div class="course-subtitle">${esc(item.subtitle)}</div>` : ''}
+      <h3>${link(item.homeLink || detailPath(item), item.courseName || item.title)}</h3>
       ${summary ? `<p>${esc(summary)}</p>` : ''}
     </div>
   </article>`;
@@ -133,7 +131,6 @@ function home(profile, entries) {
       <h1 id="name">${esc(profile.name)}</h1>
       <p id="affiliation">${esc(profile.affiliation)}</p>
       <div id="bio">${intro}</div>
-      ${profile.honours ? `<p class="honours">${esc(profile.honours)}</p>` : ''}
       <div class="links"><a href="cv.html">Curriculum vitae (CV) ↗</a></div>
     </div>
     ${read('site/templates/dinosaur.svg')}

@@ -3,7 +3,8 @@ title: Thermal and Hydraulic Performance of TPMS Micro-Combustors
 date: 2026-10-01
 featured: true
 context: Independent computational study
-summary: This study examines how the geometry of triply periodic minimal surface (TPMS) inserts affects radiative heat transfer and pressure loss in an ammonia–hydrogen micro-combustor. Three-dimensional CFD simulations at 100 W compared sheet and solid variants of four topologies with an empty chamber. Solid inserts reduced pressure drop relative to their sheet counterparts in all four cases. Solid Diamond achieved the highest radiation efficiency (30.9% versus 25.8% for the empty chamber), with a corresponding increase in pressure drop from 32.0 to 114.2 Pa.
+summary: This study examines how the geometry of triply periodic minimal surface (TPMS) inserts affects radiative heat transfer and pressure loss in an ammonia–hydrogen micro-combustor. Three-dimensional CFD simulations at 100 W compared sheet and solid variants of four topologies with an empty chamber. Among the four paired cases at 100 W, solid inserts exhibited lower pressure drops than their sheet counterparts, while the effect on radiation efficiency depended on the topology. Solid Diamond achieved the highest radiation efficiency (30.9% versus 25.8% for the empty chamber), with a corresponding increase in pressure drop from 32.0 to 114.2 Pa.
+homeSummary: Compared eight TPMS insert configurations to assess radiative heat transfer and pressure loss in micro-combustors.
 tags: CFD, ANSYS Fluent, TPMS, Reacting flow, Conjugate heat transfer
 keywords: Diamond Gyroid I-WP Primitive ammonia hydrogen NH3 H2 micro-combustor MTPV sheet solid network porosity
 ---
@@ -80,7 +81,7 @@ I sampled wall temperature along the same 20 mm centreline on three meshes at 10
 | Intermediate | 274,437 | 1196 | 1143.5 |
 | Fine | 372,450 | 1184 | 1105.7 |
 
-Peak temperatures varied by only 12 K (~1%), confirming stable peak prediction across grids; mean centreline temperatures stayed within 3.6%, which is well below the 20.6–37.4% pressure-drop separation between solid and sheet networks, while motivating finer-grid refinement to resolve closely ranked top inserts.
+Peak sampled wall temperatures differed by 12 K (approximately 1%), while mean centreline temperatures differed by 39.8 K (approximately 3.6% relative to the lowest mean). The peak temperature was relatively insensitive to mesh refinement, whereas the mean temperature retained a measurable grid dependence. Further refinement would be required to establish grid convergence.
 
 ## Results and discussion {#results}
 
@@ -94,7 +95,7 @@ For the sheet inserts, wall temperature peaked 6–7 mm downstream of the inlet.
 
 The solid Gyroid reached a maximum wall temperature of approximately 1210 K at 4 mm. The other solid networks peaked at 1300–1340 K between 6 and 7 mm. At 10 mm, the Gyroid wall temperature had fallen to approximately 1050 K, 160–180 K below the other configurations.
 
-A shorter residence time in the reaction zone is consistent with lower fuel conversion in the solid Gyroid; extracting local velocity fields and outlet H₂/NH₃ mass fractions in follow-up runs will separate combustion-conversion effects from conjugate heat transport.
+A shorter residence time in the reaction zone could contribute to lower fuel conversion in the solid Gyroid. Analysis of local velocity fields and outlet H₂/NH₃ mass fractions could help distinguish combustion-conversion effects from conjugate heat transport.
 
 ### Wall temperature, pressure drop and radiation efficiency
 
@@ -121,15 +122,15 @@ The solid Diamond configuration produced the highest simulated radiation efficie
 | I-WP | 37.4% | −0.4 |
 | Primitive | 20.6% | +2.1 |
 
-Replacing the sheet with a solid network reduced pressure drop for all four topologies. Radiation efficiency increased by 2.1 percentage points for Primitive and decreased by 3.4 percentage points for Gyroid. I-WP exhibited the largest reduction in pressure drop with a comparatively small change in radiation efficiency.
+In the four paired configurations examined at 100 W, the solid networks exhibited lower pressure drops than the corresponding sheet networks. Radiation efficiency increased by 2.1 percentage points for Primitive and decreased by 3.4 percentage points for Gyroid. I-WP exhibited the largest reduction in pressure drop with a comparatively small change in radiation efficiency.
 
 At the nominal operating point, solid Diamond achieves the highest overall radiation efficiency (30.9%, +5.1 percentage points over the empty chamber), whereas solid I-WP delivers the largest pressure-drop reduction relative to its sheet counterpart (37.4%)—representing a clear 1.2 percentage-point versus 7.0 Pa thermal–hydraulic trade-off between the two leading solid designs.
 
 ## Key takeaways and extensions
 
-Across all four TPMS topologies at 100 W, replacing a sheet network with a solid network consistently reduced pressure drop by 20.6–37.4%, with solid Diamond achieving the highest radiation efficiency (30.9% versus 25.8% for the empty chamber). Building on this fixed-point comparison, future parametric studies will vary porosity, input power and ammonia fraction independently. Measurements of residence time and residual fuel at the outlet would clarify how changes in flow resistance affect conversion.
+For the four paired TPMS topologies at 100 W, solid networks exhibited pressure drops 20.6–37.4% lower than their sheet counterparts, with solid Diamond achieving the highest simulated radiation efficiency (30.9% versus 25.8% for the empty chamber). Potential research extensions include parametric studies of porosity, input power and ammonia fraction. Examining residence time and residual fuel at the outlet could help clarify the relationship between flow resistance and fuel conversion.
 
-A further extension would fit surrogate models to simulated pressure drop and radiation efficiency. Evaluation on withheld geometries and operating conditions would establish whether the models can support multi-objective design studies.
+Another possible direction is to develop surrogate models for pressure drop and radiation efficiency. Evaluation on withheld geometries and operating conditions could assess their suitability for multi-objective design studies.
 
 
 

@@ -7,7 +7,7 @@ export const labels = { projects: 'Selected Projects & Competitions', coursework
 export const read = path => readFileSync(path, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
 
 const profileFields = 'name discipline affiliation honours programmeGuide';
-const articleFields = 'title date summary tags keywords context subtitle course courseName repo url linkLabel award featured related topic draft';
+const articleFields = 'title date summary homeSummary homeLink tags keywords context subtitle course courseName repo url linkLabel award featured related topic draft';
 
 // 文件头只支持单行字段。网址、标题里的后续冒号按原文保留。
 function parseFile(file, allowed) {
@@ -74,6 +74,7 @@ function loadEntry(section, name) {
     throw Error(`${file} repo 应为 用户名/仓库名`);
   }
   checkLink(file, item.url);
+  checkLink(file, item.homeLink);
   if (item.related && section !== 'notes') throw Error(`${file} 只在笔记中使用 related`);
 
   const blocks = marked.lexer(item.body).filter(token => token.type !== 'space');
