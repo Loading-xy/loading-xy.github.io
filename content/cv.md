@@ -30,11 +30,11 @@
 
 ## Honours and awards {#honours}
 
+### PolyU Entry Scholarship (Academic) | 2024
+
 ### Dean’s Honours List | 2024/25 and 2025/26
 
 ### [Third Prize (Information Technology), 11th Hong Kong University Students Innovation and Entrepreneurship Competition](2025-05-31-uav-based-radio-localisation-for-mountain-rescue.html) | May 2025
-
-### PolyU Entry Scholarship (Academic) | 2024
 
 ## Technical skills {#skills}
 
