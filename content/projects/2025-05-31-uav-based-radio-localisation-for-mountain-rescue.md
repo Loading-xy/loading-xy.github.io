@@ -1,7 +1,7 @@
 ---
 title: UAV-Based Radio Localisation for Mountain Rescue
 date: 2025-05-31
-summary: Sky-LTE uses a UAV-mounted LTE base station to estimate a mobile phone’s position in areas with limited terrestrial coverage. Our team participated in the Sky-LTE project through technical analysis and competition presentation, receiving Third Prize in Information Technology. Final position errors ranged from approximately 5 to 9 m and were lower than the initial errors in all four trials. Inspecting the full error trajectories also shows why final-epoch error, rather than the transient minimum along a flight, is the more reliable metric for narrowing a search area.
+summary: Sky-LTE uses a UAV-mounted LTE base station to estimate a mobile phone’s position in areas with limited terrestrial coverage. Our team participated in the Sky-LTE project through technical analysis and competition presentation, receiving Third Prize in Information Technology. Final position errors ranged from approximately 5 to 9 m and were lower than the initial errors in all four trials.
 homeSummary: Participated in the Sky-LTE mountain rescue localisation project, which earned Third Prize in a university innovation competition.
 tags: UAV, LTE, Wireless Positioning, Least Squares, Search and Rescue
 keywords: SkyLTE Sky LTE mountain rescue technical analysis research dissemination presentation competition time of arrival ToA ITSP GNSS positioning error pseudorange DJI Matrice 350 USRP PolyU
@@ -12,13 +12,11 @@ linkLabel: PolyU announcement
 context: The Hong Kong Polytechnic University
 ---
 
+[Contribution](#involvement) · [Field results](#results)
+
 ## 1. Scope of the study
 
 Sky-LTE estimates the position of a mobile phone from radio measurements collected by a moving unmanned aerial vehicle (UAV). The aircraft carries a lightweight LTE base station. The intended application is to narrow the search area for a missing hiker when terrestrial coverage is limited.
-
-Our team participated in the Sky-LTE project through technical analysis of the localisation pipeline and presentation at the 11th Hong Kong University Students Innovation and Entrepreneurship Competition, where we received Third Prize in Information Technology.
-
-[Contribution](#involvement) · [Field results](#results)
 
 <figure class="sky-photos">
 <div><label class="sky-view" style="--native:581px"><input type="checkbox" aria-label="Enlarge aircraft image"><img width="581" height="387" alt="DJI Matrice 350 with the Sky-LTE base station and antennas mounted above the airframe." src="../images/sky-lte/fig-1.webp"></label></div>
@@ -43,7 +41,7 @@ A single range measurement constrains the distance between the UAV and the phone
 
 ### 3.1 Hardware integration
 
-The initial prototype combined antennas and a Universal Software Radio Peripheral (USRP) with an external computer for signal processing and position estimation. The integrated payload housed the radio and computer in a single unit suitable for airborne deployment.
+The initial prototype combined antennas and a Universal Software Radio Peripheral (USRP) with an external computer for signal processing and position estimation.
 
 | Component | Specification | Function |
 | --- | --- | --- |
@@ -79,13 +77,13 @@ Here, dᵢ denotes the range at observation i, c the speed of light and Δtᵢ t
 
 ### 4.2 Time synchronisation
 
-A timing offset of 10 ns introduces approximately 3 m of range error. The Initial Time Synchronisation Procedure (ITSP) reduces timing discrepancies before position estimation.
+A timing offset of 10 ns introduces approximately 3 m of range error. In this case, the Initial Time Synchronisation Procedure (ITSP) is introduced to reduce timing discrepancies before position estimation.
 
 <div class="sky-eq"><math display="block" aria-label="Range error equals the speed of light times the timing error."><mi>Δ</mi><mi>d</mi><mo>=</mo><mi>c</mi><mi>Δ</mi><mi>t</mi></math></div>
 
 ### 4.3 Least squares estimation
 
-Measurement noise, residual timing offsets and propagation effects can produce inconsistent range estimates. The following formulation assumes a stationary phone and known receiver coordinates.
+While measurement noise, residual timing offsets and propagation effects can produce inconsistent range estimates, the following formulation assumes a stationary phone and known receiver coordinates.
 
 <figure class="sky-geometry">
 <svg viewBox="0 0 560 280" role="img" aria-labelledby="sky-geo-title sky-geo-desc">
@@ -142,9 +140,7 @@ The spatial distribution of receiver positions affects the conditioning of the e
 
 The project included four field trials with different receiver trajectories. We examined three records for each trial.
 
-- **Receiver trajectory.** The map shows the base station’s path in red, the known target position in blue and the estimated position in green.
-- **Pseudorange.** The upper graph compares the estimated distance with the reference distance as the receiver moves.
-- **Positioning error.** The lower graph shows the distance between the estimated and known target positions over time.
+The map shows the base station’s path in red, the known target position in blue and the estimated position in green. The upper graph compares the estimated distance with the reference distance as the receiver moves. The lower graph shows the distance between the estimated and known target positions over time.
 
 ### 5.1 Experimental results
 
@@ -156,8 +152,6 @@ The project included four field trials with different receiver trajectories. We 
 | 4 | ≈ 20 m | ≈ 6 m |
 
 *Approximate readings at the first and last points of each positioning error curve in §4.3 of the project report. The four traces cover different time intervals.*
-
-Expand each experiment to see its original plots. Select a plot to enlarge it. On a small screen, scroll across the plot to see both graphs.
 
 <div class="sky-trials">
 <details open>
@@ -194,11 +188,9 @@ Expand each experiment to see its original plots. Select a plot to enlarge it. O
 
 Across all four field trials, final position errors settled at approximately 5–9 m, improving on the initial estimates (19–53 m) and narrowing the search area to a practical rescue radius.
 
-In Trial 3, the error briefly dipped to about 2 m near 40 s before ending near 6 m. Reporting the final converged error together with the full trajectory therefore gives a more realistic picture of operational accuracy than quoting the lowest transient point. Repeating these trajectories across varied terrain and propagation conditions would be needed to characterise the full error distribution.
-
 ## 6. Project contribution {#involvement}
 
-Contributions included technical analysis of the system architecture and localisation workflow, interpretation of field-trial positioning errors, and preparation of the competition report and presentation.
+Contributions included technical analysis of the system architecture and localisation workflow and preparation of the competition report and presentation.
 
 ## References
 
