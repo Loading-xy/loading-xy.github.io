@@ -1,7 +1,7 @@
 ---
 title: UAV-Based Radio Localisation for Mountain Rescue
 date: 2025-05-31
-summary: Sky-LTE uses a UAV-mounted LTE base station to estimate a mobile phone’s position in areas with limited terrestrial coverage. Our team participated in the Sky-LTE project through technical analysis and competition presentation, receiving Third Prize in Information Technology. Final position errors ranged from approximately 5 to 9 m and were lower than the initial errors in all four trials. Evaluating full error trajectories further demonstrates why final-epoch error, rather than transient minimum error, is the reliable operational metric for narrowing mountain search areas.
+summary: Sky-LTE uses a UAV-mounted LTE base station to estimate a mobile phone’s position in areas with limited terrestrial coverage. Our team participated in the Sky-LTE project through technical analysis and competition presentation, receiving Third Prize in Information Technology. Final position errors ranged from approximately 5 to 9 m and were lower than the initial errors in all four trials. Inspecting the full error trajectories also shows why final-epoch error, rather than the transient minimum along a flight, is the more reliable metric for narrowing a search area.
 homeSummary: Participated in the Sky-LTE mountain rescue localisation project, which earned Third Prize in a university innovation competition.
 tags: UAV, LTE, Wireless Positioning, Least Squares, Search and Rescue
 keywords: SkyLTE Sky LTE mountain rescue technical analysis research dissemination presentation competition time of arrival ToA ITSP GNSS positioning error pseudorange DJI Matrice 350 USRP PolyU
@@ -21,7 +21,7 @@ Our team participated in the Sky-LTE project through technical analysis of the l
 [Contribution](#involvement) · [Field results](#results)
 
 <figure class="sky-photos">
-<div><label class="sky-view" style="--native:581px"><input type="checkbox" aria-label="Enlarge aircraft image"><img width="581" height="387" alt="DJI Matrice 350 with the Sky-LTE base station and antennas mounted above the airframe."   Extracted: content/images/sky-lte/fig-1.webp (33.2 KB) src="../images/sky-lte/fig-1.webp"></label></div>
+<div><label class="sky-view" style="--native:581px"><input type="checkbox" aria-label="Enlarge aircraft image"><img width="581" height="387" alt="DJI Matrice 350 with the Sky-LTE base station and antennas mounted above the airframe." src="../images/sky-lte/fig-1.webp"></label></div>
 <figcaption>The Sky-LTE payload mounted on a DJI Matrice 350. Project report, §4.1.</figcaption>
 </figure>
 
@@ -32,10 +32,10 @@ Steep terrain and dense vegetation can restrict communications in mountainous ar
 A single range measurement constrains the distance between the UAV and the phone. Observations from several positions along a flight path provide additional geometric constraints on the location of a stationary target.
 
 <figure class="sky-photos">
-<div><label class="sky-view" style="--native:623px"><input type="checkbox" aria-label="Enlarge smartone image"><img width="623" height="277" alt="Hong Kong network coverage recorded by nPerf for SmarTone." loading="lazy"   Extracted: content/images/sky-lte/fig-2.webp (45 KB) src="../images/sky-lte/fig-2.webp"></label>
-<label class="sky-view" style="--native:639px"><input type="checkbox" aria-label="Enlarge china mobile image"><img width="639" height="277" alt="Hong Kong network coverage recorded by nPerf for China Mobile Hong Kong." loading="lazy"   Extracted: content/images/sky-lte/fig-3.webp (45.7 KB) src="../images/sky-lte/fig-3.webp"></label>
-<label class="sky-view" style="--native:627px"><input type="checkbox" aria-label="Enlarge three image"><img width="627" height="278" alt="Hong Kong network coverage recorded by nPerf for 3 Hong Kong." loading="lazy"   Extracted: content/images/sky-lte/fig-4.webp (41.9 KB) src="../images/sky-lte/fig-4.webp"></label>
-<label class="sky-view" style="--native:635px"><input type="checkbox" aria-label="Enlarge csl image"><img width="635" height="281" alt="Hong Kong network coverage recorded by nPerf for CSL." loading="lazy"   Extracted: content/images/sky-lte/fig-5.webp (53.4 KB) src="../images/sky-lte/fig-5.webp"></label></div>
+<div><label class="sky-view" style="--native:623px"><input type="checkbox" aria-label="Enlarge smartone image"><img width="623" height="277" alt="Hong Kong network coverage recorded by nPerf for SmarTone." loading="lazy" src="../images/sky-lte/fig-2.webp"></label>
+<label class="sky-view" style="--native:639px"><input type="checkbox" aria-label="Enlarge china mobile image"><img width="639" height="277" alt="Hong Kong network coverage recorded by nPerf for China Mobile Hong Kong." loading="lazy" src="../images/sky-lte/fig-3.webp"></label>
+<label class="sky-view" style="--native:627px"><input type="checkbox" aria-label="Enlarge three image"><img width="627" height="278" alt="Hong Kong network coverage recorded by nPerf for 3 Hong Kong." loading="lazy" src="../images/sky-lte/fig-4.webp"></label>
+<label class="sky-view" style="--native:635px"><input type="checkbox" aria-label="Enlarge csl image"><img width="635" height="281" alt="Hong Kong network coverage recorded by nPerf for CSL." loading="lazy" src="../images/sky-lte/fig-5.webp"></label></div>
 <figcaption>Coverage maps reproduced from the project report, §1.2. In reading order, the operators are SmarTone, China Mobile Hong Kong, 3 Hong Kong and CSL. These nPerf maps show crowd-sourced measurement coverage across terrain.</figcaption>
 </figure>
 
@@ -53,8 +53,8 @@ The initial prototype combined antennas and a Universal Software Radio Periphera
 | Integrated base station | Approx. 0.8 kg | Combines radio and computing hardware |
 
 <figure class="sky-photos">
-<div><label class="sky-view" style="--native:605px"><input type="checkbox" aria-label="Enlarge prototype image"><img width="605" height="380" alt="The original prototype with an external computer, software radio and GPS antennas." loading="lazy"   Extracted: content/images/sky-lte/fig-6.webp (88.7 KB) src="../images/sky-lte/fig-6.webp"></label>
-<label class="sky-view" style="--native:573px"><input type="checkbox" aria-label="Enlarge base station image"><img width="573" height="479" alt="The compact base station with the USRP above the Intel computer." loading="lazy"   Extracted: content/images/sky-lte/fig-7.webp (40.1 KB) src="../images/sky-lte/fig-7.webp"></label></div>
+<div><label class="sky-view" style="--native:605px"><input type="checkbox" aria-label="Enlarge prototype image"><img width="605" height="380" alt="The original prototype with an external computer, software radio and GPS antennas." loading="lazy" src="../images/sky-lte/fig-6.webp"></label>
+<label class="sky-view" style="--native:573px"><input type="checkbox" aria-label="Enlarge base station image"><img width="573" height="479" alt="The compact base station with the USRP above the Intel computer." loading="lazy" src="../images/sky-lte/fig-7.webp"></label></div>
 <figcaption>The experimental setup and the integrated 0.8 kg base station. Project report, §4.1.</figcaption>
 </figure>
 
@@ -63,7 +63,7 @@ The initial prototype combined antennas and a Universal Software Radio Periphera
 The monitoring interface displays the receiver trajectory and successive target estimates. The known phone position serves as a reference for calculating the positioning error during each trial.
 
 <figure class="sky-photos">
-<div><label class="sky-view" style="--native:553px"><input type="checkbox" aria-label="Enlarge monitor image"><img width="553" height="325" alt="Map of the receiver path alongside the reference position, estimated position, positioning error and measured distance." loading="lazy"   Extracted: content/images/sky-lte/fig-8.webp (17.4 KB) src="../images/sky-lte/fig-8.webp"></label></div>
+<div><label class="sky-view" style="--native:553px"><input type="checkbox" aria-label="Enlarge monitor image"><img width="553" height="325" alt="Map of the receiver path alongside the reference position, estimated position, positioning error and measured distance." loading="lazy" src="../images/sky-lte/fig-8.webp"></label></div>
 <figcaption>The monitoring interface displays the receiver path in red and updates the position estimate as measurements arrive. Project report, §4.2.</figcaption>
 </figure>
 
@@ -163,28 +163,28 @@ Expand each experiment to see its original plots. Select a plot to enlarge it. O
 <details open>
 <summary>Experiment 1 · 19 → 5 m</summary>
 <figure class="sky-photos">
-<div><label class="sky-view" style="--native:1055px"><input type="checkbox" aria-label="Enlarge trial 1 image"><img width="1055" height="404" alt="Experiment 1 trajectory, pseudorange and positioning error. The error rose to about 28 m before falling to 5 m." loading="lazy"   Extracted: content/images/sky-lte/fig-9.webp (45.5 KB) src="../images/sky-lte/fig-9.webp"></label></div>
+<div><label class="sky-view" style="--native:1055px"><input type="checkbox" aria-label="Enlarge trial 1 image"><img width="1055" height="404" alt="Experiment 1 trajectory, pseudorange and positioning error. The error rose to about 28 m before falling to 5 m." loading="lazy" src="../images/sky-lte/fig-9.webp"></label></div>
 <figcaption>The error rose to about 28 m before falling to 5 m.</figcaption>
 </figure>
 </details>
 <details>
 <summary>Experiment 2 · 53 → 9 m</summary>
 <figure class="sky-photos">
-<div><label class="sky-view" style="--native:1076px"><input type="checkbox" aria-label="Enlarge trial 2 image"><img width="1076" height="416" alt="Experiment 2 trajectory, pseudorange and positioning error. The error fell sharply at about 20 s and then stayed near 9 m." loading="lazy"   Extracted: content/images/sky-lte/fig-10.webp (40.9 KB) src="../images/sky-lte/fig-10.webp"></label></div>
+<div><label class="sky-view" style="--native:1076px"><input type="checkbox" aria-label="Enlarge trial 2 image"><img width="1076" height="416" alt="Experiment 2 trajectory, pseudorange and positioning error. The error fell sharply at about 20 s and then stayed near 9 m." loading="lazy" src="../images/sky-lte/fig-10.webp"></label></div>
 <figcaption>The error fell sharply at about 20 s and then stayed near 9 m.</figcaption>
 </figure>
 </details>
 <details>
 <summary>Experiment 3 · 33 → 6 m</summary>
 <figure class="sky-photos">
-<div><label class="sky-view" style="--native:1089px"><input type="checkbox" aria-label="Enlarge trial 3 image"><img width="1089" height="418" alt="Experiment 3 trajectory, pseudorange and positioning error. The error reached about 2 m near 40 s and ended near 6 m." loading="lazy"   Extracted: content/images/sky-lte/fig-11.webp (45.7 KB) src="../images/sky-lte/fig-11.webp"></label></div>
+<div><label class="sky-view" style="--native:1089px"><input type="checkbox" aria-label="Enlarge trial 3 image"><img width="1089" height="418" alt="Experiment 3 trajectory, pseudorange and positioning error. The error reached about 2 m near 40 s and ended near 6 m." loading="lazy" src="../images/sky-lte/fig-11.webp"></label></div>
 <figcaption>The error reached about 2 m near 40 s and ended near 6 m.</figcaption>
 </figure>
 </details>
 <details>
 <summary>Experiment 4 · 20 → 6 m</summary>
 <figure class="sky-photos">
-<div><label class="sky-view" style="--native:1085px"><input type="checkbox" aria-label="Enlarge trial 4 image"><img width="1085" height="423" alt="Experiment 4 trajectory, pseudorange and positioning error. The error fell from about 20 m to 6 m, with a brief rise near 100 s." loading="lazy"   Extracted: content/images/sky-lte/fig-12.webp (56.6 KB) src="../images/sky-lte/fig-12.webp"></label></div>
+<div><label class="sky-view" style="--native:1085px"><input type="checkbox" aria-label="Enlarge trial 4 image"><img width="1085" height="423" alt="Experiment 4 trajectory, pseudorange and positioning error. The error fell from about 20 m to 6 m, with a brief rise near 100 s." loading="lazy" src="../images/sky-lte/fig-12.webp"></label></div>
 <figcaption>The error fell from about 20 m to 6 m, with a brief rise near 100 s.</figcaption>
 </figure>
 </details>
@@ -192,11 +192,9 @@ Expand each experiment to see its original plots. Select a plot to enlarge it. O
 
 ### 5.2 Discussion
 
-Final position errors converged to approximately 5–9 m across all four trials, consistently outperforming initial estimates (19–53 m) and narrowing the effective search area to a practical rescue radius.
+Across all four field trials, final position errors settled at approximately 5–9 m, improving on the initial estimates (19–53 m) and narrowing the search area to a practical rescue radius.
 
-In Trial 3, the error dipped to approximately 2 m at 40 s before settling near 6 m; reporting final-epoch convergence alongside trajectory behaviour therefore provides a more operationally faithful benchmark than transient minimum error.
-
-Extending these four field geometries with repeated flights across controlled terrain and propagation conditions will further characterise the full error distribution.
+In Trial 3, the error briefly dipped to about 2 m near 40 s before ending near 6 m. Reporting the final converged error together with the full trajectory therefore gives a more realistic picture of operational accuracy than quoting the lowest transient point. Repeating these trajectories across varied terrain and propagation conditions would be needed to characterise the full error distribution.
 
 ## 6. Project contribution {#involvement}
 

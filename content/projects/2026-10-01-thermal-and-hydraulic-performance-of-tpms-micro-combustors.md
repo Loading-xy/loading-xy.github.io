@@ -3,7 +3,7 @@ title: Thermal and Hydraulic Performance of TPMS Micro-Combustors
 date: 2026-10-01
 featured: true
 context: Independent computational study
-summary: This study examines how the geometry of triply periodic minimal surface (TPMS) inserts affects radiative heat transfer and pressure loss in an ammonia–hydrogen micro-combustor. Three-dimensional CFD simulations at 100 W compared sheet and solid variants of four topologies with an empty chamber. Among the four paired cases at 100 W, solid inserts exhibited lower pressure drops than their sheet counterparts, while the effect on radiation efficiency depended on the topology. Solid Diamond achieved the highest radiation efficiency (30.9% versus 25.8% for the empty chamber), with a corresponding increase in pressure drop from 32.0 to 114.2 Pa.
+summary: This study examines how the geometry of triply periodic minimal surface (TPMS) inserts affects radiative heat transfer and pressure loss in an ammonia–hydrogen micro-combustor. Three-dimensional CFD simulations at 100 W compared sheet and solid variants of four topologies against an empty chamber. Across all four paired cases, solid inserts produced lower pressure drops than their sheet counterparts, whereas the effect on radiation efficiency depended on topology. Solid Diamond gave the highest radiation efficiency (30.9% versus 25.8% for the empty chamber), with pressure drop rising from 32.0 to 114.2 Pa.
 homeSummary: Compared eight TPMS insert configurations to assess radiative heat transfer and pressure loss in micro-combustors.
 tags: CFD, ANSYS Fluent, TPMS, Reacting flow, Conjugate heat transfer
 keywords: Diamond Gyroid I-WP Primitive ammonia hydrogen NH3 H2 micro-combustor MTPV sheet solid network porosity
@@ -11,11 +11,9 @@ keywords: Diamond Gyroid I-WP Primitive ammonia hydrogen NH3 H2 micro-combustor 
 
 ## Research question
 
-A micro-combustor designed for radiative heat transfer must maintain a high wall temperature without imposing excessive resistance to flow. This study examines how the geometry of an internal porous insert affects those two objectives at a fixed nominal input power.
+A micro-combustor intended for thermophotovoltaic radiation must sustain a high outer-wall temperature without imposing excessive flow resistance. Here, I examine how the internal geometry of a porous insert shifts that trade-off at a fixed chemical input power of 100 W.
 
-Huang et al. (2026) investigated the arrangement of triply periodic minimal surfaces (TPMS) in a planar combustor. I adapted their geometry to compare two representations of each surface. A sheet network consists of a thin layer centred on the surface. A solid network occupies one of the two volumes separated by that surface.
-
-The comparison comprised sheet and solid variants of Diamond, Gyroid, I-WP and Primitive, together with an empty chamber as the reference case.
+Following the planar combustor configuration of Huang et al. (2026), I adapted their geometry to compare two representations of four triply periodic minimal surfaces (TPMS): Diamond, Gyroid, I-WP and Primitive, alongside an empty chamber as the baseline. In a sheet network, the solid material forms a thin wall centred on the minimal surface; in a solid network, it fills one of the two sub-volumes divided by that surface.
 
 ## Computational model and boundary conditions {#method}
 
@@ -81,7 +79,7 @@ I sampled wall temperature along the same 20 mm centreline on three meshes at 10
 | Intermediate | 274,437 | 1196 | 1143.5 |
 | Fine | 372,450 | 1184 | 1105.7 |
 
-Peak sampled wall temperatures differed by 12 K (approximately 1%), while mean centreline temperatures differed by 39.8 K (approximately 3.6% relative to the lowest mean). The peak temperature was relatively insensitive to mesh refinement, whereas the mean temperature retained a measurable grid dependence. Further refinement would be required to establish grid convergence.
+Peak sampled wall temperatures varied by 12 K (about 1%) across the three meshes, while the mean centreline temperature varied by 39.8 K (3.6% relative to the lowest value) and did not change monotonically between the intermediate and fine grids. The peak value is therefore relatively insensitive to mesh density at this resolution, whereas the mean profile still shows noticeable grid dependence; further refinement would be needed to confirm formal grid convergence.
 
 ## Results and discussion {#results}
 
@@ -89,13 +87,11 @@ Peak sampled wall temperatures differed by 12 K (approximately 1%), while mean c
 
 <figure style="margin:1.5rem 0"><img src="../images/tpms/sheet-temperature.webp" alt="Wall temperature along the sheet networks and empty combustor at 100 W" style="display:block;width:100%;height:auto"><figcaption style="margin-top:.5rem;font-size:.9em">Figure 2. Outer-wall centreline temperatures for the four sheet networks at 100 W. The dashed line shows the empty combustor.</figcaption></figure>
 
-For the sheet inserts, wall temperature peaked 6–7 mm downstream of the inlet. Diamond and I-WP reached approximately 1350 K. Gyroid and Primitive peaked below 1300 K, with Gyroid exhibiting the steepest downstream decline.
+For the sheet inserts, wall temperature peaked 6–7 mm downstream of the inlet: Diamond and I-WP reached about 1350 K, whereas Gyroid and Primitive stayed below 1300 K, with Gyroid showing the steepest downstream drop.
 
 <figure style="margin:1.5rem 0"><img src="../images/tpms/solid-temperature.webp" alt="Wall temperature along the solid networks and empty combustor at 100 W" style="display:block;width:100%;height:auto"><figcaption style="margin-top:.5rem;font-size:.9em">Figure 3. Outer-wall centreline temperatures for the four solid networks at 100 W. The dashed line shows the empty combustor.</figcaption></figure>
 
-The solid Gyroid reached a maximum wall temperature of approximately 1210 K at 4 mm. The other solid networks peaked at 1300–1340 K between 6 and 7 mm. At 10 mm, the Gyroid wall temperature had fallen to approximately 1050 K, 160–180 K below the other configurations.
-
-A shorter residence time in the reaction zone could contribute to lower fuel conversion in the solid Gyroid. Analysis of local velocity fields and outlet H₂/NH₃ mass fractions could help distinguish combustion-conversion effects from conjugate heat transport.
+The solid Gyroid peaked lower and earlier, at roughly 1210 K around 4 mm from the inlet, compared with 1300–1340 K at 6–7 mm for the other solid networks. By 10 mm downstream, its wall temperature had dropped to about 1050 K—roughly 160–180 K below the remaining cases. A shorter residence time in the reaction zone may lower fuel conversion in the solid Gyroid, though separating incomplete combustion from conjugate heat-transfer effects would require checking local velocity fields and outlet H₂/NH₃ mass fractions.
 
 ### Wall temperature, pressure drop and radiation efficiency
 
@@ -122,15 +118,13 @@ The solid Diamond configuration produced the highest simulated radiation efficie
 | I-WP | 37.4% | −0.4 |
 | Primitive | 20.6% | +2.1 |
 
-In the four paired configurations examined at 100 W, the solid networks exhibited lower pressure drops than the corresponding sheet networks. Radiation efficiency increased by 2.1 percentage points for Primitive and decreased by 3.4 percentage points for Gyroid. I-WP exhibited the largest reduction in pressure drop with a comparatively small change in radiation efficiency.
+Across all four topologies at 100 W, solid networks had 20.6–37.4% lower pressure drops than the corresponding sheet networks. The impact on radiation efficiency was mixed: switching to a solid network raised efficiency by 2.1 percentage points for Primitive, lowered it by 3.4 points for Gyroid, and changed Diamond (+0.4) and I-WP (−0.4) only slightly.
 
-At the nominal operating point, solid Diamond achieves the highest overall radiation efficiency (30.9%, +5.1 percentage points over the empty chamber), whereas solid I-WP delivers the largest pressure-drop reduction relative to its sheet counterpart (37.4%)—representing a clear 1.2 percentage-point versus 7.0 Pa thermal–hydraulic trade-off between the two leading solid designs.
+Comparing the two best-performing solid inserts at 100 W, solid Diamond reached the highest overall radiation efficiency (30.9%, +5.1 points over the empty chamber) at 114.2 Pa, whereas solid I-WP gave a slightly lower pressure drop (107.2 Pa, down 37.4% from its sheet variant) with 29.7% efficiency—a direct trade-off of 1.2 percentage points in radiation efficiency against 7.0 Pa in pressure loss.
 
 ## Key takeaways and extensions
 
-For the four paired TPMS topologies at 100 W, solid networks exhibited pressure drops 20.6–37.4% lower than their sheet counterparts, with solid Diamond achieving the highest simulated radiation efficiency (30.9% versus 25.8% for the empty chamber). Potential research extensions include parametric studies of porosity, input power and ammonia fraction. Examining residence time and residual fuel at the outlet could help clarify the relationship between flow resistance and fuel conversion.
-
-Another possible direction is to develop surrogate models for pressure drop and radiation efficiency. Evaluation on withheld geometries and operating conditions could assess their suitability for multi-objective design studies.
+At 100 W, solid TPMS inserts reduced pressure drop by 20.6–37.4% relative to sheet inserts of the same topology, with solid Diamond giving the highest simulated radiation efficiency (30.9% versus 25.8% for the empty chamber). Useful next steps would be to vary porosity, input power and ammonia fraction, and to inspect residence time and unburnt outlet species to clarify why Gyroid underperformed. Over a wider parametric sweep, a surrogate model for pressure drop and radiation efficiency—tested on held-out geometries and operating points—could also support multi-objective combustor design.
 
 
 
