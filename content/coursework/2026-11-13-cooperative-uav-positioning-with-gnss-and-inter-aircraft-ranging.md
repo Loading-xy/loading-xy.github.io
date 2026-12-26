@@ -19,7 +19,7 @@ Our group implemented the cooperative relative navigation method of [Shen et al.
 [Simulation design](#simulation) · [Results](#results) · [Monte Carlo analysis](#statistics) · [Contribution](#involvement)
 
 <figure class="nav-plot nav-scene">
-<label class="nav-image"><input type="checkbox" aria-label="Enlarge or restore Urban canyon with three UAVs at different heights and 8, 6 and 4 visible satellites respectively."><img width="786" height="778" alt="Urban canyon with three UAVs at different heights and 8, 6 and 4 visible satellites respectively." loading="lazy"   Extracted: content/images/positioning/fig-1.png (53.7 KB) src="../images/positioning/fig-1.png"></label>
+<label class="nav-image"><input type="checkbox" aria-label="Enlarge or restore Urban canyon with three UAVs at different heights and 8, 6 and 4 visible satellites respectively."><img width="786" height="778" alt="Urban canyon with three UAVs at different heights and 8, 6 and 4 visible satellites respectively." loading="lazy" src="../images/positioning/fig-1.png"></label>
 <figcaption>The simulated urban canyon. The baseline of interest runs from UAV 0, above the buildings, to UAV 2, the lowest aircraft. Group presentation, slide 18.</figcaption>
 </figure>
 
@@ -119,9 +119,9 @@ The joint formulation can use partial information from a link that lacks suffici
 We simulated three stationary UAVs at different elevations in an urban canyon. UAVs 0, 1 and 2 observed eight, six and four satellites, respectively.
 
 <figure class="nav-plot nav-skies">
-<div class="nav-grid"><label class="nav-image"><input type="checkbox" aria-label="Enlarge or restore Skyplot for UAV 0 with 8 visible satellites."><img width="506" height="483" alt="Skyplot for UAV 0 with 8 visible satellites." loading="lazy"   Extracted: content/images/positioning/fig-2.png (27 KB) src="../images/positioning/fig-2.png"></label>
-<label class="nav-image"><input type="checkbox" aria-label="Enlarge or restore Skyplot for UAV 1 with 6 visible satellites."><img width="535" height="506" alt="Skyplot for UAV 1 with 6 visible satellites." loading="lazy"   Extracted: content/images/positioning/fig-3.png (33.7 KB) src="../images/positioning/fig-3.png"></label>
-<label class="nav-image"><input type="checkbox" aria-label="Enlarge or restore Skyplot for UAV 2 with 4 visible satellites."><img width="496" height="492" alt="Skyplot for UAV 2 with 4 visible satellites." loading="lazy"   Extracted: content/images/positioning/fig-4.png (33.1 KB) src="../images/positioning/fig-4.png"></label></div>
+<div class="nav-grid"><label class="nav-image"><input type="checkbox" aria-label="Enlarge or restore Skyplot for UAV 0 with 8 visible satellites."><img width="506" height="483" alt="Skyplot for UAV 0 with 8 visible satellites." loading="lazy" src="../images/positioning/fig-2.png"></label>
+<label class="nav-image"><input type="checkbox" aria-label="Enlarge or restore Skyplot for UAV 1 with 6 visible satellites."><img width="535" height="506" alt="Skyplot for UAV 1 with 6 visible satellites." loading="lazy" src="../images/positioning/fig-3.png"></label>
+<label class="nav-image"><input type="checkbox" aria-label="Enlarge or restore Skyplot for UAV 2 with 4 visible satellites."><img width="496" height="492" alt="Skyplot for UAV 2 with 4 visible satellites." loading="lazy" src="../images/positioning/fig-4.png"></label></div>
 <figcaption>Red markers show visible satellites. The shaded portions of the sky are obstructed. Select a skyplot to enlarge it. Group presentation, slide 18.</figcaption>
 </figure>
 
@@ -175,9 +175,7 @@ The direct UWB range reduced the 3D error by **80.19%**. Incorporating the third
 
 ### 6.2 Directional dependence of the estimation error
 
-Adding the direct range reduced the vertical error by 17.07 m while increasing the north error by 0.82 m. A scalar range can accommodate several combinations of northward and vertical displacement. In this epoch, the weighted least-squares update improved the height estimate at the expense of the north component.
-
-Incorporating the third UAV resolves this single-range trade-off, simultaneously reducing the north error from 3.12 to 0.94 m and the vertical error from 1.83 to 0.45 m while holding the east error at 1.10 m.
+Adding the direct range cut the vertical error by 17.07 m but increased the north error by 0.82 m. Because a single scalar range is consistent with multiple combinations of northward and vertical displacement, the weighted least-squares update improved height at the expense of the north axis in this epoch. Bringing in the third UAV removes that ambiguity, reducing the north error from 3.12 to 0.94 m and the vertical error from 1.83 to 0.45 m while keeping the east error at 1.10 m.
 
 ## 7. Monte Carlo simulation and statistical analysis {#statistics}
 
@@ -188,16 +186,14 @@ We held the receiver and satellite geometry fixed and generated 10,000 measureme
 At a threshold <i>e</i>, the empirical CDF counts the fraction of trials with error at or below that threshold. To compare methods at a fixed probability, follow a horizontal line across the graph. The curve farther left reaches that probability at a smaller error. The horizontal axes use logarithmic scales.
 
 <figure class="nav-plot ">
-<div class="nav-grid"><label class="nav-image"><input type="checkbox" aria-label="Enlarge or restore East error distributions. The CRN curve lies mostly left of the other two."><img width="610" height="458" alt="East error distributions. The CRN curve lies mostly left of the other two." loading="lazy"   Extracted: content/images/positioning/fig-5.png (45.6 KB) src="../images/positioning/fig-5.png"></label>
-<label class="nav-image"><input type="checkbox" aria-label="Enlarge or restore North error distributions. The range-assisted curves cross."><img width="632" height="458" alt="North error distributions. The range-assisted curves cross." loading="lazy"   Extracted: content/images/positioning/fig-6.png (43.9 KB) src="../images/positioning/fig-6.png"></label>
-<label class="nav-image"><input type="checkbox" aria-label="Enlarge or restore Up error distributions. Direct ranging markedly reduces vertical errors."><img width="622" height="478" alt="Up error distributions. Direct ranging markedly reduces vertical errors." loading="lazy"   Extracted: content/images/positioning/fig-7.png (46.7 KB) src="../images/positioning/fig-7.png"></label>
-<label class="nav-image"><input type="checkbox" aria-label="Enlarge or restore 3D error distributions. Both range-assisted methods improve on DD alone."><img width="626" height="483" alt="3D error distributions. Both range-assisted methods improve on DD alone." loading="lazy"   Extracted: content/images/positioning/fig-8.png (42 KB) src="../images/positioning/fig-8.png"></label></div>
+<div class="nav-grid"><label class="nav-image"><input type="checkbox" aria-label="Enlarge or restore East error distributions. The CRN curve lies mostly left of the other two."><img width="610" height="458" alt="East error distributions. The CRN curve lies mostly left of the other two." loading="lazy" src="../images/positioning/fig-5.png"></label>
+<label class="nav-image"><input type="checkbox" aria-label="Enlarge or restore North error distributions. The range-assisted curves cross."><img width="632" height="458" alt="North error distributions. The range-assisted curves cross." loading="lazy" src="../images/positioning/fig-6.png"></label>
+<label class="nav-image"><input type="checkbox" aria-label="Enlarge or restore Up error distributions. Direct ranging markedly reduces vertical errors."><img width="622" height="478" alt="Up error distributions. Direct ranging markedly reduces vertical errors." loading="lazy" src="../images/positioning/fig-7.png"></label>
+<label class="nav-image"><input type="checkbox" aria-label="Enlarge or restore 3D error distributions. Both range-assisted methods improve on DD alone."><img width="626" height="483" alt="3D error distributions. Both range-assisted methods improve on DD alone." loading="lazy" src="../images/positioning/fig-8.png"></label></div>
 <figcaption>Empirical CDFs for east, north, up and 3D errors. Each plot has its own horizontal scale. Select a plot to enlarge it. Group presentation, slide 22.</figcaption>
 </figure>
 
-Both range-assisted estimators reduced three-dimensional error relative to double differencing alone. The cooperative estimator generally yielded smaller east errors than the pairwise solution. While pairwise ranging already tightens the north-axis distribution across overlapping quantiles, CRN delivers the strongest overall 3D accuracy and consistently reduces east-axis error across the 10,000 trials.
-
-A three-dimensional error norm can obscure differences between axes. For formation flight with a lateral separation constraint, the relevant component error should therefore accompany the aggregate metric.
+Across the 10,000 trials, both range-assisted estimators outperformed double differencing alone in 3D error, and CRN consistently gave smaller east-axis errors than the pairwise solution. On the north axis, the DD + P2P and CRN curves cross across quantiles, showing that a smaller aggregate 3D error norm can mask axis-specific trade-offs. For formation flight with strict lateral separation bounds, component-wise errors should therefore be reported alongside the 3D norm.
 
 ## 8. Comparison with published research
 
@@ -211,11 +207,11 @@ We compared our selected epoch with the example from Shen et al. discussed in ou
 
 *3D baseline error in metres. The published example is quoted from the comparison in slide 21. Our simulation column follows slides 19–20.*
 
-Both studies exhibit the same performance hierarchy—direct ranging delivers the largest initial gain, and cooperative estimation achieves the lowest 3D error—validating the underlying geometric mechanism under independent noise realisations.
+Both sets of results show the same ordering: direct ranging accounts for the largest drop in 3D error, and cooperative estimation reaches the lowest overall error under independent noise realisations.
 
 ## 9. Takeaways and future extensions
 
-Across both the representative epoch (92.1% 3D error reduction) and 10,000 Monte Carlo trials, combining peer-to-peer UWB ranging with third-UAV cooperation substantially mitigates urban-canyon satellite blockage. Natural extensions of this static benchmark include:
+In both the representative epoch (92.1% 3D error reduction) and the 10,000-trial Monte Carlo run, combining peer-to-peer UWB ranging with third-UAV observations substantially reduces the vertical error caused by urban-canyon satellite blockage. Natural next steps beyond this static benchmark include:
 
 - **Motion.** Moving aircraft change both satellite visibility and baseline orientation. A dynamic simulation could test how quickly the solution recovers after a link is lost.
 - **Measurement bias.** Reflected and obstructed signals can introduce persistent errors that a Gaussian noise model misses. Biased observations would test how sensitive the estimator is to its weighting assumptions.
