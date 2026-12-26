@@ -11,6 +11,7 @@ function link(href, label, className = '') {
 const styles = {
   home: `
     .intro { padding-block: 35px 28px }
+    .links { gap: 18px; flex-wrap: wrap }
     main section { margin-bottom: 34px }
     main article { display: block; padding-top: 12px }
     main article + article { margin-top: 12px }
@@ -123,7 +124,7 @@ function home(profile, entries) {
   return page('home', profile.name + ' | ' + profile.discipline, intro.replace(/<[^>]*>/g, '').trim(), `
 <header>
   <nav aria-label="Main navigation">${navigation}</nav>
-  <div class="tools"><a href="write.html" title="Create a new entry" aria-label="New entry">+ New</a><button id="theme" aria-label="Switch theme" hidden></button></div>
+  <div class="tools"><button id="theme" aria-label="Switch theme" hidden></button></div>
 </header>
 <main>
   <div class="intro">
@@ -131,13 +132,14 @@ function home(profile, entries) {
       <h1 id="name">${esc(profile.name)}</h1>
       <p id="affiliation">${esc(profile.affiliation)}</p>
       <div id="bio">${intro}</div>
-      <div class="links"><a href="cv.html">Curriculum vitae (CV) ↗</a></div>
+      ${profile.honours ? `<p class="honours">${esc(profile.honours)}</p>` : ''}
+      <div class="links"><a href="cv.html">Curriculum vitae (CV) ↗</a>${profile.github ? `<a href="${esc(profile.github)}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}${profile.email ? `<a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a>` : ''}</div>
     </div>
     ${read('site/templates/dinosaur.svg')}
   </div>
   ${Object.keys(labels).map(section => renderSection(section, entries)).join('\n')}
 </main>
-<footer><span><span id="copyright">© ${new Date().getFullYear()} ${esc(profile.name)}</span><small style="display:block;margin-top:4px;line-height:1.5">Site design and development assisted by ChatGPT.</small></span><a href="#top">Back to top ↑</a></footer>`);
+<footer><span id="copyright">© ${new Date().getFullYear()} ${esc(profile.name)}</span><a href="#top">Back to top ↑</a></footer>`);
 }
 
 function article(profile, item) {

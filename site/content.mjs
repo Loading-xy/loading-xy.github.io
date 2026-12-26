@@ -6,7 +6,7 @@ import { marked } from './vendor/marked.mjs';
 export const labels = { projects: 'Selected Projects & Competitions', coursework: 'Course Notes', notes: 'Activity Log' };
 export const read = path => readFileSync(path, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
 
-const profileFields = 'name discipline affiliation honours programmeGuide';
+const profileFields = 'name discipline affiliation honours email github programmeGuide';
 const articleFields = 'title date summary homeSummary homeLink tags keywords context subtitle course courseName repo url linkLabel award featured related topic draft';
 
 // 文件头只支持单行字段。网址、标题里的后续冒号按原文保留。
