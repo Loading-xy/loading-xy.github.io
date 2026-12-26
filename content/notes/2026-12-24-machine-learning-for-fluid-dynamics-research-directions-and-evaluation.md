@@ -2,12 +2,12 @@
 title: "Machine Learning for Fluid Dynamics: Research Directions"
 date: 2026-12-24
 course: Research
-summary: Reading notes summarising AI–CFD research directions and comparing conventional and AI-assisted workflows for future reference and reflection.
-homeSummary: Reviewed the literature and summarised AI–CFD research directions and modelling workflows.
+summary: Reading notes grouping machine learning applications in fluid mechanics by engineering task, input/output structure and evaluation criteria.
+homeSummary: Reading notes on machine learning directions and evaluation criteria in fluid mechanics.
 tags: Computational fluid dynamics, Machine learning, Aerodynamics
 ---
 
-Following an initial reading of the literature on machine learning for fluid mechanics, I summarised several research directions for future reference and reflection. The aim was to develop a preliminary understanding of how machine learning can complement conventional CFD.
+After reading three review papers on machine learning for fluid mechanics [1–3], I organised the main research directions by the engineering problem they address, what data they take as input and how they are usually evaluated.
 
 ## Research directions
 
@@ -20,13 +20,13 @@ Following an initial reading of the literature on machine learning for fluid mec
 | Aerodynamic optimisation | Improve design performance under engineering constraints | Design variables, objectives and constraints | Candidate or optimised geometries and predicted performance | Bayesian optimisation, surrogate-assisted optimisation | Improvement in objective, constraint satisfaction and independent CFD validation |
 | Flow control | Regulate unsteady flow or improve flow performance | Sensor observations, flow states and control history | Control commands or policies | Learning-based control, reinforcement learning, model-based control | Control performance, stability, actuation cost and constraint satisfaction |
 
-This classification is an engineering-oriented synthesis rather than a taxonomy taken verbatim from a single paper. Physics-informed learning and uncertainty quantification can support multiple directions.
+The grouping above is arranged by engineering task, so several cross-cutting tools—such as physics-informed loss functions and uncertainty quantification—appear across more than one category.
 
-## Conventional and AI-assisted workflows
+## How ML fits into CFD workflows
 
-Conventional CFD solves the governing equations numerically for specified geometries and boundary conditions. AI-assisted approaches introduce learned models that use simulation or experimental data to improve prediction, accelerate calculations or support design and control.
+Conventional CFD discretises and solves the governing equations directly for a given geometry and set of boundary conditions. Most practical ML approaches in fluid dynamics do not replace the solver outright; instead, they sit alongside it—accelerating repeated parametric evaluations, correcting coarse or RANS-level closures, or reconstructing fields from sparse measurements.
 
-The literature helped clarify how these approaches can be combined in different workflows, rather than treating machine learning as a universal replacement for CFD. These notes serve as a personal reference for identifying suitable research problems and methods in future studies.
+Two points stand out from the recent critical review by Taira et al. [3]: first, model performance depends heavily on how well the underlying CFD training data are verified; second, reporting field-averaged error alone is rarely sufficient without checking physical consistency (such as conservation and force coefficients) and generalisation to unseen geometries or Reynolds numbers. For my own next steps, building a verified, automated OpenFOAM pipeline for aerodynamic cases is a prerequisite before testing surrogate models or neural operators.
 
 ## Reading context
 
