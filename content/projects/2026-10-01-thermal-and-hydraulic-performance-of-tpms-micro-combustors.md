@@ -4,7 +4,7 @@ date: 2026-10-01
 featured: true
 context: Independent computational study
 summary: This study examines how the geometry of a triply periodic minimal surface (TPMS) insert affects radiative heat transfer and pressure loss in an ammonia–hydrogen micro-combustor. I used ANSYS Fluent to compare sheet and solid networks of four topologies with an empty chamber at 100 W. For each topology, the solid network produced a lower pressure drop than the sheet network. Which network gave the higher radiation efficiency depended on the topology.
-homeSummary: Compared eight TPMS insert configurations to assess radiative heat transfer and pressure loss in micro-combustors.
+homeSummary: Compared eight TPMS structures to assess radiative heat transfer and pressure loss performances in micro-combustors.
 tags: CFD, ANSYS Fluent, TPMS, Reacting flow, Conjugate heat transfer
 keywords: Diamond Gyroid I-WP Primitive ammonia hydrogen NH3 H2 micro-combustor MTPV sheet solid network porosity
 ---
